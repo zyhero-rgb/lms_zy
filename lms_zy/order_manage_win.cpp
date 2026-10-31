@@ -222,6 +222,10 @@ int order_manage_win()
 	{
 		return 12;
 	}
+	else if (order_manage_win.current == 3)
+	{
+		return 14;
+	}
 	else
 	{
 		return 2;

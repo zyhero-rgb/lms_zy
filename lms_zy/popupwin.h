@@ -12,5 +12,8 @@ void reset_popup_win(bool status);
 
 // 查询结果弹窗提示
 void queryorder_popup_win(bool status);
+
+// 修改订单弹窗提示
+void modify_popup_win(bool status);
 #endif
 																									

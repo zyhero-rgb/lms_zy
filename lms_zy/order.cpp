@@ -27,7 +27,8 @@ static const char* order_status_names[] = {
 	"待运输",
 	"运输中",
 	"已送达",
-	"已完成"
+	"已完成",
+	"待入库"
 };
 
 // 初始化几个订单数据

@@ -36,17 +36,17 @@ static void audit_order(ORDER_T* order,bool status,const char* reason)
 		printf("order not exists\n");
 		return;
 	}
+	// 通过
 	if (status)
 	{
-		order->order_status = ORDER_PENDING_OUTBOUND; //确认订单，订单状态改变为待出库
-		printf("%s\n", order->order_status == ORDER_PENDING_OUTBOUND ? "dai chu ku" : "dai shen he");
+		order->order_status = ORDER_PENDING_INBOUND; //确认订单，订单状态改变为待入库
 	}
+	// 驳回
 	else
 	{
 		order->order_status = ORDER_REJECTED; // 驳回
 		strcpy_s(order->rejected_reason, sizeof(order->rejected_reason), reason); // 填写理由
 	}
-	print_order(order);
 	// 修改文件保存的内容
 	if (order_file != NULL)
 	{
@@ -77,6 +77,7 @@ static const char* audit_status_text(int status)
 		case ORDER_IN_TRANSIT:       return "运输中";
 		case ORDER_DELIVERED:        return "已送达";
 		case ORDER_COMPLETED:        return "已完成";
+		case ORDER_PENDING_INBOUND:   return "待入库";
 		default:                     return "未知";
 	}
 }

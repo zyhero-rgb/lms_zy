@@ -95,3 +95,17 @@ void queryorder_popup_win(bool status)
 		popup_show(_T("操作失败"), _T("请检查输入的查询条件"), status);
 	}
 }
+
+// 修改订单弹窗提示
+void modify_popup_win(bool status)
+{
+
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("修改订单成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("修改订单失败"), status);
+	}
+}

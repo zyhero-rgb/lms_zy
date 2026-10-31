@@ -23,6 +23,8 @@
 #include "create_order_win.h"
 #include "order_query_win.h"
 #include "order_manage_win.h"
+#include "order_modify_win.h"
+
 
 LNode* user_list = NULL;
 FILE* user_file = NULL;
@@ -52,8 +54,8 @@ int main()
 	window_handler wins[] = { startWin,loginWin,adminwin,system_manage_win ,createUer_win ,password_reset_win ,search_user_win ,
 								customer_service_win ,dispatcher_win ,warehouse_worker_win ,audit_order_win ,create_order_win
 									//       7                    8                 9               10					11
-								,	order_query_win	, order_manage_win };
-									//        12           13
+								,	order_query_win	, order_manage_win,order_modify_win };
+									//        12           13                14
 
 	int cur_win = 0;
 	while (true)

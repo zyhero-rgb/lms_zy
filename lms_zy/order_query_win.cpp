@@ -371,7 +371,6 @@ int order_query_win()
 	};
 	strcpy_s(next_button.text, sizeof(next_button.text), "下一页");
 
-	// 先添加输入框和按钮，保证索引为 0–7
 	win_add_ctrl(&query_win, &order_id_edit);  // 0
 	win_add_ctrl(&query_win, &customer_edit);  // 1
 	win_add_ctrl(&query_win, &type_edit);      // 2

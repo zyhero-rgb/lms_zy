@@ -34,7 +34,7 @@ int customer_service_win()
 	const char* items[] = {
 		"订单创建",
 		"订单查询",
-		"订单跟踪",
+		"订单修改",
 		"客户服务",
 		"退出登录"
 	};
@@ -118,9 +118,15 @@ int customer_service_win()
 	{
 		return 11;
 	}
-	if (win.current == 1)
+	// 订单查询
+	else if (win.current == 1)
 	{
 		return 12;
+	}
+	// 订单修改
+	else if (win.current == 2)
+	{
+		return 14;
 	}
 	return 0;
 }

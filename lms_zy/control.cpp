@@ -280,7 +280,7 @@ void show_time_now()
 		int textWid = textwidth(sample);
 		timeX = WIN_WIDTH - textWid - 15;
 		timeW = textWid + 12;
-		timeH = textheight(sample) + 10;
+		timeH = textheight(sample) + 8;
 		// 第一次先把时间区域的原始背景保存下来
 		getimage(&timeBg, timeX, timeY, timeW, timeH);
 		bgSaved = true;

@@ -12,6 +12,7 @@
 #define ORDER_IN_TRANSIT        4	// 运输中
 #define ORDER_DELIVERED         5	// 已送达
 #define ORDER_COMPLETED         6	// 已完成
+#define ORDER_PENDING_INBOUND	7	// 待入库
 
 // 货物类型
 #define GOODS_GENERAL    0			// 普通货物
@@ -56,6 +57,7 @@ void print_order(void* order);
 bool create_new_order(const char* address_from, const char* address_to, const char* cus_name,
 	const char* cus_phone, const char* g_name, const int g_type, 
 	const float g_weight, const int g_count, const float g_volumn);
+
 
 
 #endif
