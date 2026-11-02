@@ -45,7 +45,7 @@ void user_data_init()
 {
 	// 初始化链表，打开文件
 	user_list = init_List();
-	user_file = file_open(file_name_str);
+	user_file = file_open(file_name_name);
 	if (user_file == NULL)
 	{
 		perror("file or user_list is NULL\n");
@@ -143,7 +143,7 @@ bool resert_pwd(const char* name)
 				fclose(user_file);
 			}
 			// 重新打开文件，会清空文件
-			fopen_s(&user_file, file_name_str, "wb+");
+			fopen_s(&user_file, file_name_name, "wb+");
 			if (user_file != NULL)
 			{
 				// 重新写入内容
@@ -195,7 +195,7 @@ bool reset_admin_pwd()
 				fclose(user_file);
 			}
 			// 重新打开文件，会清空文件
-			fopen_s(&user_file, file_name_str, "wb+");
+			fopen_s(&user_file, file_name_name, "wb+");
 			if (user_file != NULL)
 			{
 				// 重新写入内容

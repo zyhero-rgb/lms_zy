@@ -120,6 +120,10 @@ int dispatcher_win()
 	{
 		return 12;
 	}
+	if (win.current == 2)
+	{
+		return 16;
+	}
 	// 退出登录
 	if (win.current == 5)
 	{

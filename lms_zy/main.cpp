@@ -24,13 +24,25 @@
 #include "order_query_win.h"
 #include "order_manage_win.h"
 #include "order_modify_win.h"
+#include "inventory.h"
+#include "inventory_in_win.h"
+#include "dispatch_order.h"
+#include "order_dispatch_scheduling_win.h"
 
 
 LNode* user_list = NULL;
 FILE* user_file = NULL;
+
 USER_T* current = NULL;
+
 LNode* order_list = NULL;
 FILE* order_file = NULL;
+
+LNode* inventory_list = NULL;
+FILE* inventory_file = NULL;
+
+LNode* dispatch_list = NULL;
+FILE* dispatch_file = NULL;
 
 typedef int (*window_handler)(void);
 
@@ -43,6 +55,8 @@ int main()
 	// 启动程序，初始化一个管理员的数据
 	user_data_init();
 	order_data_init();
+	inventory_data_init();
+	dispatch_data_init();
 
 	printList(user_list,print_user);
 	printList(order_list, print_order);
@@ -54,8 +68,8 @@ int main()
 	window_handler wins[] = { startWin,loginWin,adminwin,system_manage_win ,createUer_win ,password_reset_win ,search_user_win ,
 								customer_service_win ,dispatcher_win ,warehouse_worker_win ,audit_order_win ,create_order_win
 									//       7                    8                 9               10					11
-								,	order_query_win	, order_manage_win,order_modify_win };
-									//        12           13                14
+								,	order_query_win	, order_manage_win,order_modify_win,inventory_in_win,order_dispatch_scheduling_win };
+									//        12           13                14                      15                 16
 
 	int cur_win = 0;
 	while (true)
@@ -66,9 +80,13 @@ int main()
 	// 释放空间 关闭文件
 	destroyList(user_list);
 	destroyList(order_list);
+	destroyList(inventory_list);
+	destroyList(dispatch_list);
 
 	fclose(user_file);
 	fclose(order_file);
+	fclose(inventory_file);
+	fclose(dispatch_file);
 	closegraph();
 	return 0;
 }

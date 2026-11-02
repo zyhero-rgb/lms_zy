@@ -97,6 +97,7 @@ static const char* query_status_text(int status)
 	case ORDER_IN_TRANSIT:        return "运输中";
 	case ORDER_DELIVERED:         return "已送达";
 	case ORDER_COMPLETED:         return "已完成";
+	case ORDER_PENDING_INBOUND:   return "待入库";
 	default:                      return "未知";
 	}
 }

@@ -109,3 +109,25 @@ void modify_popup_win(bool status)
 		popup_show(_T("操作失败"), _T("修改订单失败"), status);
 	}
 }
+
+// 修改订单保存弹窗提示
+void save_popup_win(bool status)
+{
+	if (!status)
+	{
+		popup_show(_T("修改未保存失败"), _T("请点击保存按钮"), status);
+	}
+}
+
+// 调度单生成弹窗提示
+void dispatch_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("调度单生成成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("调度单生成失败"), status);
+	}
+}

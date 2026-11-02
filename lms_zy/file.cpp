@@ -6,9 +6,10 @@
 #include "user.h"
 
 // 存储用户数据和订单数据的文件名
-const char* file_name_str = "usertext.txt";
+const char* file_name_name = "usertext.txt";
 const char* order_file_name = "ordertext.txt";
-
+const char* inventory_file_name = "inventory.txt";
+const char* dispatch_file_name = "dispatch.txt";
 /*
     函数名：file_open
     函数功能：打开文件，若文件不存在，则创建文件并打开，否则正常打开

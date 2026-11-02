@@ -120,6 +120,11 @@ int warehouse_worker_win()
 	{
 		return 12;
 	}
+	// 入库管理
+	if (win.current == 0)
+	{
+		return 15;
+	}
 	// 退出登录
 	if (win.current == 5)
 	{

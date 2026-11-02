@@ -175,6 +175,26 @@ static DATE_T add_days(DATE_T date, int days)
 	return date;
 }
 
+// 订单号查重
+static bool order_id_exists(const char* order_id)
+{
+	LNode* temp = order_list->next;
+
+	while (temp != NULL)
+	{
+		ORDER_T* order = (ORDER_T*)temp->data;
+
+		if (order != NULL && strcmp(order->oder_ID, order_id) == 0)
+		{
+			return true;
+		}
+
+		temp = temp->next;
+	}
+
+	return false;
+}
+
 // 创建订单
 bool create_new_order(const char* address_from, const char* address_to, const char* cus_name,
 	const char* cus_phone, const char* g_name, const int g_type, const float g_weight,
@@ -190,14 +210,36 @@ bool create_new_order(const char* address_from, const char* address_to, const ch
 	char buffer_ID[20] = { 0 };
 	char buffer_DDT[20] = { 0 };
 	
-	// 获取创建订单时的日期
+	// 生成订单号
 	DATE_T date = get_time();
+	char prefix[20] = { 0 };
+	sprintf_s(prefix, sizeof(prefix),
+		"WL%04d%02d%02d%02d%02d%02d",
+		date.year, date.month, date.day,
+		date.hour, date.mins, date.scds);
 
-	sprintf_s(buffer_ID, sizeof(buffer_ID), "WL%04d%02d%02d%06d", date.year, date.month,
-		date.day, getList_len(order_list) + 1);
+	bool generated = false;
 
-	// 预计送达时间：用订单创建时间往后推 3 天
-	DATE_T delivery = add_days(date, 3);
+	for (int seq = 1; seq <= 99; seq++)
+	{
+		sprintf_s(buffer_ID, sizeof(buffer_ID), "%s%02d", prefix, seq);
+
+		if (!order_id_exists(buffer_ID))
+		{
+			generated = true;
+			break;
+		}
+	}
+
+	if (!generated)
+	{
+		printf("订单号生成失败\n");
+		free(order);
+		return false;
+	}
+
+	// 预计送达时间：用订单创建时间往后推 4 天
+	DATE_T delivery = add_days(date, 4);
 
 	sprintf_s(buffer_DDT, sizeof(buffer_DDT), "%04d-%02d-%02d",
 		delivery.year, delivery.month, delivery.day);

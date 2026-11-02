@@ -15,5 +15,11 @@ void queryorder_popup_win(bool status);
 
 // 修改订单弹窗提示
 void modify_popup_win(bool status);
+
+// 修改订单保存弹窗提示
+void save_popup_win(bool status);
+
+// 调度单生成弹窗提示
+void dispatch_popup_win(bool status);
 #endif
 																									

@@ -5,13 +5,16 @@
 #include <stdio.h>
 #include "user.h"
 #include "popupwin.h"
+#include "list.h"
+#include "file.h"
+#include <math.h>
 
 
 static ORDER_T* orders_[200];
 static int count;
 static int cur;
 static ORDER_T* cur_order = NULL;
-
+static bool save_flag = false;
 
 // 货物类型
 static const char* goods_type_names[] = {
@@ -79,9 +82,10 @@ static bool modify_order(const char* order_id, const char* address_from,
 	while (temp != NULL)
 	{
 		ORDER_T* order = (ORDER_T*)temp->data;
-		if (order != NULL && order->oder_ID == order_id)
+		if (order != NULL && strcmp(order->oder_ID,order_id) == 0)
 		{
 			order__ = order;
+			break;
 		}
 		temp = temp->next;
 	}
@@ -104,6 +108,24 @@ static bool modify_order(const char* order_id, const char* address_from,
 	// 重置订单状态为待审核，清空驳回理由
 	order__->order_status = ORDER_PENDING_REVIEW;
 	strcpy_s(order__->rejected_reason, sizeof(order__->rejected_reason), "");
+
+	// 修改文件保存的内容
+	if (order_file != NULL)
+	{
+		fclose(order_file);
+		order_file = NULL;
+	}
+	fopen_s(&order_file, order_file_name, "wb+");
+
+	if (order_file != NULL)
+	{
+		file_write_list(order_file, order_list, sizeof(ORDER_T));
+		fflush(order_file);
+		fclose(order_file);
+		order_file = NULL;
+	}
+	fopen_s(&order_file, order_file_name, "rb+");
+
 	return true;
 }
 
@@ -161,6 +183,28 @@ static void fill_modify_controls(WINDOW_T* win, ORDER_T* order)
 	}
 }
 
+// 判断修改的内容是否保存
+static bool has_unsaved_changes(WINDOW_T* win, ORDER_T* order)
+{
+	if (win == NULL || order == NULL)
+	{
+		return false;
+	}
+
+	if (strcmp(win->controls[5].text, order->customer_name) != 0) return true;
+	if (strcmp(win->controls[6].text, order->customer_phone) != 0) return true;
+	if (strcmp(win->controls[7].text, order->origin_address) != 0) return true;
+	if (strcmp(win->controls[8].text, order->shipping_address) != 0) return true;
+	if (strcmp(win->controls[9].text, order->goods_name) != 0) return true;
+
+	const char* buffer_type = goods_type_names[order->goods_type];
+	if (strcmp(win->controls[10].text , buffer_type) != 0) return true;
+	if (fabs(atof(win->controls[11].text) - order->goods_weight) > 0.001) return true;
+	if (atoi(win->controls[12].text) != order->goods_count) return true;
+	if (fabs(atof(win->controls[13].text) - order->goods_volume) > 0.001) return true;
+
+	return false;
+}
 // 绘制修改订单的表单标题、只读信息和字段标签
 static void draw_modify_frame(const WINDOW_T* win)
 {
@@ -496,6 +540,11 @@ int order_modify_win()
 		// 翻页
 		if (modify_win.current == 2 || modify_win.current == 3)
 		{
+			if (has_unsaved_changes(&modify_win,cur_order))
+			{
+				save_popup_win(false);
+				continue;
+			}
 			// 上一个
 			if (modify_win.current == 2)
 			{
@@ -523,6 +572,7 @@ int order_modify_win()
 			cur_order = orders_[cur];
 			fill_modify_controls(&modify_win, cur_order);
 		}
+		
 		// 取消修改
 		else if (modify_win.current == 1)
 		{
@@ -531,6 +581,11 @@ int order_modify_win()
 		// 返回上级
 		else if (modify_win.current == 4)
 		{
+			if (has_unsaved_changes(&modify_win, cur_order))
+			{
+				save_popup_win(false);
+				continue;
+			}
 			if (current->role == 1)
 			{
 				return 13;
@@ -547,7 +602,8 @@ int order_modify_win()
 			int count = atoi(modify_win.controls[12].text);		// 数量
 			float weight = atof(modify_win.controls[11].text);	// 重量
 			float volume = atof(modify_win.controls[13].text);	// 体积
-			bool flag = modify_order(cur_order->oder_ID, modify_win.controls[7].text, modify_win.controls[8].text,
+			bool flag = false;
+			flag = modify_order(cur_order->oder_ID, modify_win.controls[7].text, modify_win.controls[8].text,
 				modify_win.controls[5].text, modify_win.controls[6].text, modify_win.controls[9].text,
 				type, weight, count, volume);
 			modify_popup_win(flag);

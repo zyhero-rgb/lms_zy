@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS
+﻿#define _CRT_SECURE_NO_WARNINGS
 #include <graphics.h>
 #include <stdio.h>
 #include <string.h>
@@ -180,30 +180,45 @@ WINDOW_T window_run(WINDOW_T* win )
 		while (peekmessage(&msg, EX_KEY | EX_CHAR))
 		{
 			// 先处理字符输入
-			if (msg.message == WM_CHAR)
+			if (msg.message == WM_CHAR || msg.message == WM_IME_CHAR)
 			{
 				CONTROL_T* c = &win->controls[cur];
 				if (c->type == EDIT || c->type == EDIT_PWD)
 				{
 					size_t len = strlen(c->text);
-					if (len >= 39)
-					{
-						printf("text length is out of range\n");
-					}
 					// 处理退格
 					if (msg.ch == '\b')
 					{
 						if (len > 0)
 						{
-							c->text[len -1] = '\0';
+							int remove = 1;
+							// GBK 汉字占两个字节，退格时一起删除
+							if (len >= 2)
+							{
+								unsigned char prev = (unsigned char)c->text[len - 2];
+								unsigned char last = (unsigned char)c->text[len - 1];
+								if (prev >= 0x81 && prev <= 0xFE &&
+									last >= 0x40 && last <= 0xFE && last != 0x7F)
+								{
+									remove = 2;
+								}
+							}
+							len -= remove;
+							c->text[len] = '\0';
 							printf("%s\n", c->text);
 						}
 					}
-					else if (msg.ch > 32 && msg.ch < 127 && len < 39)
+					else
 					{
-						c->text[len] = (char)msg.ch;
-						c->text[len + 1] = '\0';
-						printf("%s\n", c->text);
+						unsigned char ch = (unsigned char)msg.ch;
+
+						// 允许 ASCII 和 GBK 双字节；127 是控制字符
+						if (ch >= 32 && ch != 127 && len < sizeof(c->text) - 1)
+						{
+							c->text[len] = (char)ch;
+							c->text[len + 1] = '\0';
+							printf("%s\n", c->text);
+						}
 					}
 					// 每次追加一个字符，就重新绘制改编辑控件
 					control_show(c);

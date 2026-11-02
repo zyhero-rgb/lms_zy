@@ -45,7 +45,7 @@ static void draw_order_form(const WINDOW_T* win)
 	outtextxy(rightX, row2 - 28, _T("客户电话"));
 
 	outtextxy(leftX, row3 - 28, _T("货物名称"));
-	outtextxy(rightX, row3 - 28, _T("货物类型（1-6）"));
+	outtextxy(rightX, row3 - 28, _T("货物类型（0 - 5）"));
 
 	outtextxy(leftX, row4 - 28, _T("重量（kg）"));
 	outtextxy(win->x + 310, row4 - 28, _T("数量"));
