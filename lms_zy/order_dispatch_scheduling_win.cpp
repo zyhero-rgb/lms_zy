@@ -14,31 +14,6 @@ static int dispatch_cur = 0;
 static ORDER_T* cur_dispatch_order = NULL;
 static INVENTORY_T* cur_dispatch_inven = NULL;
 
-// 按订单号查找库存记录
-static INVENTORY_T* find_inventory_by_order_id(const char* order_id)
-{
-	if (inventory_list == NULL || order_id == NULL)
-	{
-		return NULL;
-	}
-
-	LNode* temp = inventory_list->next;
-
-	while (temp != NULL)
-	{
-		INVENTORY_T* inven = (INVENTORY_T*)temp->data;
-
-		if (inven != NULL && strcmp(inven->order_id, order_id) == 0)
-		{
-			return inven;
-		}
-
-		temp = temp->next;
-	}
-
-	return NULL;
-}
-
 // 加载“待出库”订单和对应库存
 static void load_dispatch_orders()
 {
@@ -51,17 +26,13 @@ static void load_dispatch_orders()
 	{
 		return;
 	}
-
 	LNode* temp = order_list->next;
-
 	while (temp != NULL && dispatch_count < 200)
 	{
 		ORDER_T* order = (ORDER_T*)temp->data;
-
 		if (order != NULL && order->order_status == ORDER_PENDING_OUTBOUND)
 		{
 			INVENTORY_T* inven = find_inventory_by_order_id(order->oder_ID);
-
 			if (inven != NULL)
 			{
 				dispatch_orders[dispatch_count] = order;
@@ -69,7 +40,6 @@ static void load_dispatch_orders()
 				dispatch_count++;
 			}
 		}
-
 		temp = temp->next;
 	}
 
@@ -175,6 +145,7 @@ static void draw_dispatch_frame(const WINDOW_T* win)
 		_T("生成后订单状态变为“待运输”，车辆和司机按每 50 单自动分配"));
 }
 
+// 调度界面
 int order_dispatch_scheduling_win()
 {
 	load_dispatch_orders();
@@ -274,7 +245,7 @@ int order_dispatch_scheduling_win()
 		{
 			if (cur_dispatch_inven != NULL)
 			{
-				bool ok = generate_dispatch_order(cur_dispatch_inven);
+				bool ok = generate_dispatch_order(cur_dispatch_order);
 
 				if (ok)
 				{

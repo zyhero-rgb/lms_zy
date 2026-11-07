@@ -141,6 +141,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="add_fleet_win.cpp" />
     <ClCompile Include="adminwin.cpp" />
     <ClCompile Include="auditorderwin.cpp" />
     <ClCompile Include="control.cpp" />
@@ -152,7 +153,10 @@
     <ClCompile Include="dispatch_order.cpp" />
     <ClCompile Include="dispatch_order_query_win.cpp" />
     <ClCompile Include="file.cpp" />
+    <ClCompile Include="fleet.cpp" />
+    <ClCompile Include="fleet_query_win.cpp" />
     <ClCompile Include="inventory.cpp" />
+    <ClCompile Include="inventory_query_win.cpp" />
     <ClCompile Include="list.cpp" />
     <ClCompile Include="logwin.cpp" />
     <ClCompile Include="main.cpp" />
@@ -171,6 +175,7 @@
     <ClCompile Include="popupwin.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="add_fleet_win.h" />
     <ClInclude Include="adminwin.h" />
     <ClInclude Include="auditorderwin.h" />
     <ClInclude Include="control.h" />
@@ -182,7 +187,10 @@
     <ClInclude Include="dispatch_order.h" />
     <ClInclude Include="dispatch_order_query_win.h" />
     <ClInclude Include="file.h" />
+    <ClInclude Include="fleet.h" />
+    <ClInclude Include="fleet_query_win.h" />
     <ClInclude Include="inventory.h" />
+    <ClInclude Include="inventory_query_win.h" />
     <ClInclude Include="list.h" />
     <ClInclude Include="loginwin.h" />
     <ClInclude Include="order.h" />

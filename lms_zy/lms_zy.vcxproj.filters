@@ -100,6 +100,15 @@
     <ClCompile Include="dispatch_order_query_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
+    <ClCompile Include="inventory_query_win.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="fleet.cpp">
+      <Filter>data</Filter>
+    </ClCompile>
+    <ClCompile Include="add_fleet_win.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="control.h">
@@ -181,6 +190,15 @@
       <Filter>data</Filter>
     </ClInclude>
     <ClInclude Include="dispatch_order_query_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="inventory_query_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="fleet.h">
+      <Filter>data</Filter>
+    </ClInclude>
+    <ClInclude Include="add_fleet_win.h">
       <Filter>app</Filter>
     </ClInclude>
   </ItemGroup>

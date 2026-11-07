@@ -1,8 +1,8 @@
-#include "dispatch_order.h"
+﻿#include "dispatch_order.h"
 #include <stdlib.h>
 #include <string.h>
 #include "date.h"
-
+#include "fleet.h"
 
 #define FLEET_COUNT 5
 #define ORDERS_PER_VEHICLE 50
@@ -26,7 +26,7 @@ void dispatch_data_init()
 		return;
 	}
 	file_read_list(dispatch_file, dispatch_list, sizeof(DISPATCH_T));
-	printf("dispatch date init\n");
+	printf("dispatch date init successfully\n");
 }
 
 
@@ -50,39 +50,36 @@ static bool dispatch_id_exists(const char* dpt_id)
 	return false;
 }
 
+// 寻找可用司机车辆
+static FLEET_T* find_fleet_by_type(const ORDER_T* order)
+{
+	LNode* temp = fleet_list;
+	while (temp != NULL)
+	{
+		FLEET_T* fleet = (FLEET_T*)temp->data;
+		if (fleet != NULL && fleet->goods_type == order->goods_type && fleet->vehicle_status == 0)
+		{
+			return fleet;
+		}
+		temp = temp->next;
+	}
+}
 
 // 生成调度单
-bool generate_dispatch_order(const INVENTORY_T* inven)
+bool generate_dispatch_order(ORDER_T* order)
 {
+	if (order == NULL)
+	{
+		return false;
+	}
+
 	DISPATCH_T* dpt = (DISPATCH_T*)malloc(sizeof(DISPATCH_T));
 	if (dpt == NULL)
 	{
 		printf("malloc failed \n");
 		return false;
 	}
-	if (inven == NULL)
-	{
-		printf("inventory is null\n");
-		free(dpt);
-		return false;
-	}
 
-	LNode* temp = order_list->next;
-	ORDER_T* order = NULL;
-	while (temp != NULL)
-	{
-		order = (ORDER_T*)temp->data;
-		if (order != NULL && strcmp(order->oder_ID, inven->order_id) == 0)
-		{
-			break;
-		}
-		temp = temp->next;
-	}
-	if (order == NULL)
-	{
-		free(dpt);
-		return false;
-	}
 	if (order->order_status != ORDER_PENDING_OUTBOUND)
 	{
 		free(dpt);
@@ -111,30 +108,25 @@ bool generate_dispatch_order(const INVENTORY_T* inven)
 		return false;
 	}
 	strcpy_s(dpt->dispatch_id,sizeof(dpt->dispatch_id),buffer_dpt);  // 调度单号
-	strcpy_s(dpt->order_id, sizeof(dpt->order_id), inven->order_id); // 复制订单号
+	strcpy_s(dpt->order_id, sizeof(dpt->order_id), order->oder_ID); // 复制订单号
 
-	if (getList_len(dispatch_list) / ORDERS_PER_VEHICLE > FLEET_COUNT - 1)
-	{
-		printf("all vehicles are full\n");
-		free(dpt);
-		return false;
-	}
-	const char** choice = fleet[getList_len(dispatch_list) / ORDERS_PER_VEHICLE];
-	strcpy_s(dpt->vehicle, sizeof(dpt->vehicle), choice[0]); // 车辆
-	strcpy_s(dpt->driver, sizeof(dpt->driver), choice[1]);   // 司机
+	FLEET_T* fleet = find_fleet_by_type(order);
+	strcpy_s(dpt->driver, sizeof(dpt->driver), fleet->driver_name); // 司机
+	strcpy_s(dpt->vehicle, sizeof(dpt->vehicle), fleet->plate);		// 车辆
+
+	fleet->vehicle_status = 1; // 标记为不可用
 
 	char buffer_depart_time[20];
 	sprintf_s(buffer_depart_time, sizeof(buffer_depart_time),"%04d-%02d-%02d %02d:%02d",date.year, date.month, date.day,date.hour, date.mins);
-	strcpy_s(dpt->depart_time,sizeof(dpt->depart_time),buffer_depart_time); // 预计出发时间
-
-	
-	strcpy_s(dpt->arrive_time, sizeof(dpt->arrive_time), order->desired_delivery_time);// 预计送达时间
+	strcpy_s(dpt->depart_time,sizeof(dpt->depart_time),buffer_depart_time);				// 预计出发时间
+	strcpy_s(dpt->arrive_time, sizeof(dpt->arrive_time), order->desired_delivery_time);	// 预计送达时间
 	// 路线
 	char buffer_route[210];
 	sprintf_s(buffer_route, sizeof(buffer_route), "%s - %s", order->origin_address, order->shipping_address);
 	strcpy_s(dpt->route, sizeof(dpt->route), buffer_route); 
-
+	// 插入到链表
 	insertNode_Tail(dispatch_list,dpt);
+	// 添加到文件
 	file_add(dispatch_file, sizeof(DISPATCH_T), dpt);
 	fflush(dispatch_file);
 	order->order_status = ORDER_PENDING_TRANSPORT;

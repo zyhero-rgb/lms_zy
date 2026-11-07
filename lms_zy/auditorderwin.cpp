@@ -4,14 +4,21 @@
 #include <stdio.h>
 #include <string.h>
 #include "file.h"
+#include "popupwin.h"
+
 
 static ORDER_T* pending_orders[200];	// 所有待审核订单
 static int all_orders = 0;				// 所有待审核的订单总数
 static int cur_order = 0;				// 当前待审核订单
+static const ORDER_T* order = NULL;
 
 // 加载待审核的订单
 static void load_pending_orders()
 {
+	all_orders = 0;
+	cur_order = 0;
+	memset(pending_orders, 0, sizeof(pending_orders));
+
 	if (order_list == NULL)
 	{
 		return;
@@ -29,12 +36,12 @@ static void load_pending_orders()
 	}
 }
 // 审核
-static void audit_order(ORDER_T* order,bool status,const char* reason)
+static bool audit_order(ORDER_T* order,bool status,const char* reason)
 {
 	if (order == NULL || order->order_status != ORDER_PENDING_REVIEW)
 	{
 		printf("order not exists\n");
-		return;
+		return false;
 	}
 	// 通过
 	if (status)
@@ -63,6 +70,11 @@ static void audit_order(ORDER_T* order,bool status,const char* reason)
 		order_file = NULL;
 	}
 	fopen_s(&order_file, order_file_name, "rb+");
+	if (order_file != NULL)
+	{
+		return true;
+	}
+	return false;
 }
 
 // 订单状态文字
@@ -77,7 +89,7 @@ static const char* audit_status_text(int status)
 		case ORDER_IN_TRANSIT:       return "运输中";
 		case ORDER_DELIVERED:        return "已送达";
 		case ORDER_COMPLETED:        return "已完成";
-		case ORDER_PENDING_INBOUND:   return "待入库";
+		case ORDER_PENDING_INBOUND:  return "待入库";
 		default:                     return "未知";
 	}
 }
@@ -118,8 +130,7 @@ static void draw_audit_info(const WINDOW_T* win)
 	settextstyle(22, 0, _T("Microsoft YaHei"), 0, 0, FW_BOLD, false, false, false);
 	outtextxy(x + 20, y + 14, _T("订单信息"));
 
-	ORDER_T* order = pending_orders[cur_order];
-	if (order == NULL)
+	if (order == NULL || order->order_status != ORDER_PENDING_REVIEW)
 	{
 		const char* empty = "暂无待审核订单";
 		settextstyle(22, 0, _T("Microsoft YaHei"));
@@ -188,8 +199,9 @@ int audit_order_win()
 {
 	all_orders = 0;
 	cur_order = 0;
-
 	load_pending_orders();
+	order = pending_orders[cur_order];
+
 	const int winWid = 860;
 	const int winHgh = 650;
 	const int win_x = (WIN_WIDTH - winWid) / 2;
@@ -386,6 +398,8 @@ int audit_order_win()
 			{
 				cur_order = 0;
 			}
+			order = pending_orders[cur_order];
+			sprintf_s(page_label.text, sizeof(page_label.text), "第 %d / %d 条", all_orders == 0 ? 0 : cur_order + 1, all_orders);
 		}// 下一个
 		else if (audit_win.current == 4)
 		{
@@ -397,21 +411,34 @@ int audit_order_win()
 			{
 				cur_order = 0;
 			}
+			order = pending_orders[cur_order];
+			sprintf_s(page_label.text, sizeof(page_label.text), "第 %d / %d 条", all_orders == 0 ? 0 : cur_order + 1, all_orders);
 		}
 		// 通过
 		else if (audit_win.current == 0 )
 		{
-			audit_order(pending_orders[cur_order], true,"");
+			bool audit_status = audit_order(pending_orders[cur_order], true,"");
+			audit_popup_win(audit_status);
+			cur_order = 0;
+			all_orders = 0;
+			load_pending_orders(); // 审核通过之后，重新加载待审核订单数据
+			order = pending_orders[cur_order];
 		}
 		// 驳回
 		else if (audit_win.current == 1)
 		{
 			if (strlen(audit_win.controls[2].text) != 0)
 			{
-				audit_order(pending_orders[cur_order], false, audit_win.controls[2].text);
+				bool audit_status = audit_order(pending_orders[cur_order], false, audit_win.controls[2].text);
+				audit_popup_win(audit_status);
+				cur_order = 0;
+				all_orders = 0;
+				load_pending_orders();
+				order = pending_orders[cur_order];
 			}
 			else
 			{
+				audit_popup_win(false);
 				// 警告
 				printf("请输入驳回订单的理由\n");
 			}

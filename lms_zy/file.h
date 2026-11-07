@@ -8,7 +8,7 @@ extern const char* file_name_name;
 extern const char* order_file_name;
 extern const char* inventory_file_name;
 extern const char* dispatch_file_name;
-
+extern const char* fleet_file_name;
 
 // 打开文件
 FILE* file_open(const char* file_name);

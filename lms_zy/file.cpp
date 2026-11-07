@@ -10,6 +10,8 @@ const char* file_name_name = "usertext.txt";
 const char* order_file_name = "ordertext.txt";
 const char* inventory_file_name = "inventory.txt";
 const char* dispatch_file_name = "dispatch.txt";
+const char* fleet_file_name = "fleet.txt";
+
 /*
     函数名：file_open
     函数功能：打开文件，若文件不存在，则创建文件并打开，否则正常打开
@@ -112,4 +114,5 @@ void file_write_list(FILE* file, LNode* head, int size)
         fwrite(node->data, size, 1, file);
         node = node->next;
     }
+    fflush(file);
 }

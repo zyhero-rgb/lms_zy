@@ -71,6 +71,7 @@ void user_data_init()
 	}
 	// 读入到链表
 	file_read_list(user_file, user_list, sizeof(USER_T));
+	printf("user data init successfully\n");
 }
 
 void print_user(void* user)
@@ -112,7 +113,7 @@ bool create_user(const char* name, const char* pwd,const int role)
 // 重置密码
 bool resert_pwd(const char* name)
 {
-	if (name == NULL)
+	if (name == NULL || strlen(name) == 0)
 	{
 		printf("name is null\n");
 		return false;
@@ -130,7 +131,7 @@ bool resert_pwd(const char* name)
 			continue;
 		}
 		_name = user->name;
-		// 用户存在，且不是管理员
+		
 		if (strcmp(_name, name) == 0)
 		{
 			// 重置密码：88888888
@@ -141,6 +142,7 @@ bool resert_pwd(const char* name)
 			{
 				// 先关闭文件
 				fclose(user_file);
+				user_file = NULL;
 			}
 			// 重新打开文件，会清空文件
 			fopen_s(&user_file, file_name_name, "wb+");
@@ -148,15 +150,11 @@ bool resert_pwd(const char* name)
 			{
 				// 重新写入内容
 				file_write_list(user_file, user_list, sizeof(USER_T));
-				printf("reset password successfully\n");
-				return true;
-			}
-			else
-			{
-				printf("fail to open file\n");
-				return false;
-			}
-			
+				fflush(user_file);
+				fclose(user_file);
+			}			
+			fopen_s(&user_file, file_name_name, "rb+");
+			return true;
 		}
 		temp = temp->next;
 	}
@@ -200,16 +198,14 @@ bool reset_admin_pwd()
 			{
 				// 重新写入内容
 				file_write_list(user_file, user_list, sizeof(USER_T));
-				printf("reset password successfully\n");
-				return true;
+				fflush(user_file);
+				fclose(user_file);
 			}
-			else
-			{
-				printf("fail to open file\n");
-				return false;
-			}
+			fopen_s(&user_file, file_name_name, "rb+");
+			return true;
 		}
 		temp = temp->next;
 	}
+
 	return false;
 }

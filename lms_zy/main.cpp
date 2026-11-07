@@ -28,7 +28,9 @@
 #include "inventory_in_win.h"
 #include "dispatch_order.h"
 #include "order_dispatch_scheduling_win.h"
-
+#include "dispatch_order_query_win.h"
+#include "inventory_query_win.h"
+#include "add_fleet_win.h"
 
 LNode* user_list = NULL;
 FILE* user_file = NULL;
@@ -43,6 +45,9 @@ FILE* inventory_file = NULL;
 
 LNode* dispatch_list = NULL;
 FILE* dispatch_file = NULL;
+
+LNode* fleet_list = NULL;
+FILE* fleet_file = NULL;
 
 typedef int (*window_handler)(void);
 
@@ -68,8 +73,9 @@ int main()
 	window_handler wins[] = { startWin,loginWin,adminwin,system_manage_win ,createUer_win ,password_reset_win ,search_user_win ,
 								customer_service_win ,dispatcher_win ,warehouse_worker_win ,audit_order_win ,create_order_win
 									//       7                    8                 9               10					11
-								,	order_query_win	, order_manage_win,order_modify_win,inventory_in_win,order_dispatch_scheduling_win };
-									//        12           13                14                      15                 16
+								,	order_query_win	, order_manage_win,order_modify_win,inventory_in_win,order_dispatch_scheduling_win,dispatch_order_query_win,inventory_query_win ,add_fleet_win};
+									//        12           13                14                      15                 16                         17                   18             19
+							
 
 	int cur_win = 0;
 	while (true)

@@ -21,5 +21,14 @@ void save_popup_win(bool status);
 
 // 调度单生成弹窗提示
 void dispatch_popup_win(bool status);
+
+// 审核订单弹窗提示
+void audit_popup_win(bool status);
+
+// 创建角色和订单提示弹窗
+void create_order_popup_win(bool status, const char* order_id = "");
+
+// 订单入库是否成功订单
+void inventory_in_popup_win(bool status);
 #endif
 																									

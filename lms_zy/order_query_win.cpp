@@ -37,9 +37,9 @@ static void load_all_orders()
 
 /*
 	*订单查询
-	*所有角色可按订单号、客户姓名、订单状态等条件查询订单
+	*所有角色可按订单号、客户姓名等条件查询订单
 */
-static bool query_order(const char* order_ID = "", const char* cus_name = "", const int order_status = -1)
+static bool query_order(const char* order_ID = "", const char* cus_name = "")
 {
 	orders_count = 0;
 
@@ -53,26 +53,17 @@ static bool query_order(const char* order_ID = "", const char* cus_name = "", co
 	while (temp != NULL)
 	{
 		ORDER_T* order = (ORDER_T*)temp->data;
-
 		if (order != NULL)
 		{
 			bool match = true;
-
 			if (order_ID[0] != '\0' && strcmp(order->oder_ID, order_ID) != 0)
 			{
 				match = false;
 			}
-
 			if (cus_name[0] != '\0' && strstr(order->customer_name, cus_name) == NULL)
 			{
 				match = false;
 			}
-			 
-			if (order_status != -1 && order->order_status != order_status)
-			{
-				match = false;
-			}
-
 			if (match && orders_count < 200)
 			{
 				orders[orders_count++] = order;
@@ -81,7 +72,6 @@ static bool query_order(const char* order_ID = "", const char* cus_name = "", co
 
 		temp = temp->next;
 	}
-	printf("orders_count :%d\n",orders_count);
 	return orders_count > 0;
 }
 
@@ -283,23 +273,9 @@ int order_query_win()
 		.fontSize = 20
 	};
 
-	// 订单状态输入
-	CONTROL_T type_edit = {
-		.x = win_x + 160,
-		.y = win_y + 160,
-		.width = 200,
-		.height = 44,
-		.type = EDIT,
-		.state = 0,
-		.defaultColor = editColor,
-		.focusColor = editFocusColor,
-		.textColor = editTextColor,
-		.fontSize = 20
-	};
-
 	// 查询按钮
 	CONTROL_T query_button = {
-		.x = win_x + 440,
+		.x = win_x + 260,
 		.y = win_y + 160,
 		.width = 130,
 		.height = 44,
@@ -314,7 +290,7 @@ int order_query_win()
 
 	// 清空输入框
 	CONTROL_T clear_button = {
-		.x = win_x + 590,
+		.x = win_x + 410,
 		.y = win_y + 160,
 		.width = 140,
 		.height = 44,
@@ -329,7 +305,7 @@ int order_query_win()
 
 	// 返回上级
 	CONTROL_T back_button = {
-		.x = win_x + 750,
+		.x = win_x + 570,
 		.y = win_y + 160,
 		.width = 130,
 		.height = 44,
@@ -373,13 +349,12 @@ int order_query_win()
 	strcpy_s(next_button.text, sizeof(next_button.text), "下一页");
 
 	win_add_ctrl(&query_win, &order_id_edit);  // 0
-	win_add_ctrl(&query_win, &customer_edit);  // 1
-	win_add_ctrl(&query_win, &type_edit);      // 2
-	win_add_ctrl(&query_win, &query_button);   // 3
-	win_add_ctrl(&query_win, &clear_button);   // 4
-	win_add_ctrl(&query_win, &back_button);    // 5
-	win_add_ctrl(&query_win, &prev_button);    // 6
-	win_add_ctrl(&query_win, &next_button);    // 7
+	win_add_ctrl(&query_win, &customer_edit);  // 1  
+	win_add_ctrl(&query_win, &query_button);   // 2
+	win_add_ctrl(&query_win, &clear_button);   // 3
+	win_add_ctrl(&query_win, &back_button);    // 4
+	win_add_ctrl(&query_win, &prev_button);    // 5
+	win_add_ctrl(&query_win, &next_button);    // 6
 
 	// 标题
 	CONTROL_T title = {
@@ -426,53 +401,32 @@ int order_query_win()
 	};
 	strcpy_s(customer_label.text, sizeof(customer_label.text), "客户名");
 
-	// 类型标签
-	CONTROL_T type_label = {
-		.x = win_x + 50,
-		.y = win_y + 167,
-		.width = 100,
-		.height = 30,
-		.type = LABEL,
-		.state = 0,
-		.defaultColor = bkColor,
-		.focusColor = bkColor,
-		.textColor = labelColor,
-		.fontSize = 20
-	};
-	strcpy_s(type_label.text, sizeof(type_label.text), "订单状态类型");
-
 	win_add_ctrl(&query_win, &title);           // 8
 	win_add_ctrl(&query_win, &order_id_label);  // 9
 	win_add_ctrl(&query_win, &customer_label);  // 10
-	win_add_ctrl(&query_win, &type_label);      // 11
 
 	while (true)
 	{
 		query_win = window_run(&query_win);
 
 		// 查询按钮
-		if (query_win.current == 3)
+		if (query_win.current == 2)
 		{
-			int type = -1;
 			bool query_status = false;
-			if (strlen(query_win.controls[2].text) == 1)
-			{
-				type = atoi(query_win.controls[2].text);
-			}
-			query_status = query_order(query_win.controls[0].text, query_win.controls[1].text, type);
+			query_status = query_order(query_win.controls[0].text, query_win.controls[1].text);
 			cur_order = 0;
 			queryorder_popup_win(query_status);
 		}
-		else if (query_win.current == 4)
+		else if (query_win.current == 3)
 		{
 			// 清空输入框
-			for (int i = 0; i < 3; i++)
+			for (int i = 0; i < 2; i++)
 			{
 				query_win.controls[i].text[0] = '\0';
 			}
 		}
 		// 上一页
-		else if (query_win.current == 6)
+		else if (query_win.current == 5)
 		{
 			if (cur_order > 0)
 			{
@@ -480,7 +434,7 @@ int order_query_win()
 			}
 		}
 		// 下一页
-		else if (query_win.current == 7)
+		else if (query_win.current == 6)
 		{
 			int total_pages = (orders_count + per_page - 1) / per_page;
 			if (cur_order < total_pages - 1)
@@ -489,7 +443,7 @@ int order_query_win()
 			}
 		}
 		// 返回上级
-		else if (query_win.current == 5)
+		else if (query_win.current == 4)
 		{
 			// 管理员
 			if (current->role == 1)

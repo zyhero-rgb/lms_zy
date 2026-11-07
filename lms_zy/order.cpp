@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <mutex>
 #include <time.h>
+#include "popupwin.h"
 
 // 货物类型
 static const char* goods_type_names[] = {
@@ -72,7 +73,7 @@ void order_data_init()
 		order1->goods_type = GOODS_GENERAL;																	// 货物类型
 		order1->goods_weight = 2.5f;																		// 货物重量
 		order1->goods_count = 10;																			// 数量
-		order1->goods_volume = 0.03f;																		// 体积
+		order1->goods_volume = 0.03f;																				// 体积
 
 
 		sprintf_s(buffer_ID2, sizeof(buffer_ID2), "WL%04d%02d%02d%06d", date.year, date.month,
@@ -90,13 +91,13 @@ void order_data_init()
 		order2->goods_count = 10;																			// 数量
 		order2->goods_volume = 0.03f;																		// 体积
 
-
 		// 添加到文件中
 		file_add(order_file, sizeof(ORDER_T), order1);
 		file_add(order_file, sizeof(ORDER_T), order2);
 	}
 	// 数据读入到链表中
 	file_read_list(order_file,order_list,sizeof(ORDER_T));
+	printf("order data init successfully\n");
 }
 
 // 打印货物信息
@@ -196,7 +197,7 @@ static bool order_id_exists(const char* order_id)
 }
 
 // 创建订单
-bool create_new_order(const char* address_from, const char* address_to, const char* cus_name,
+void create_new_order(const char* address_from, const char* address_to, const char* cus_name,
 	const char* cus_phone, const char* g_name, const int g_type, const float g_weight,
 	const int g_count, const float g_volumn)
 {
@@ -204,7 +205,8 @@ bool create_new_order(const char* address_from, const char* address_to, const ch
 	if (order == NULL)
 	{
 		printf("malloc failed");
-		return false;
+		create_order_popup_win(false);
+		return ;
 	}
 	// 获取日期
 	char buffer_ID[20] = { 0 };
@@ -213,13 +215,8 @@ bool create_new_order(const char* address_from, const char* address_to, const ch
 	// 生成订单号
 	DATE_T date = get_time();
 	char prefix[20] = { 0 };
-	sprintf_s(prefix, sizeof(prefix),
-		"WL%04d%02d%02d%02d%02d%02d",
-		date.year, date.month, date.day,
-		date.hour, date.mins, date.scds);
-
+	sprintf_s(prefix, sizeof(prefix),"WL%04d%02d%02d%02d%02d%02d",date.year, date.month, date.day,date.hour, date.mins, date.scds);
 	bool generated = false;
-
 	for (int seq = 1; seq <= 99; seq++)
 	{
 		sprintf_s(buffer_ID, sizeof(buffer_ID), "%s%02d", prefix, seq);
@@ -234,8 +231,9 @@ bool create_new_order(const char* address_from, const char* address_to, const ch
 	if (!generated)
 	{
 		printf("订单号生成失败\n");
+		create_order_popup_win(false);
 		free(order);
-		return false;
+		return;
 	}
 
 	// 预计送达时间：用订单创建时间往后推 4 天
@@ -259,7 +257,5 @@ bool create_new_order(const char* address_from, const char* address_to, const ch
 
 	insertNode_Tail(order_list, order);
 	file_add(order_file, sizeof(ORDER_T), order);
-
-	printf("create an order successfully\n");
-	return true;
+	create_order_popup_win(true,buffer_ID);
 }

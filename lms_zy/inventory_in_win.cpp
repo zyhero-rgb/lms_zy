@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <windows.h>
+#include "popupwin.h"
 
 static ORDER_T* inbound_orders[200];
 static int inbound_count = 0;
@@ -232,7 +233,7 @@ int inventory_in_win()
 	};
 	strcpy_s(back_button.text, sizeof(back_button.text), "返回上级");
 
-	win_add_ctrl(&inbound_win, &confirm_button); // 0
+	win_add_ctrl(&inbound_win, &confirm_button); // 0 确认入库
 	win_add_ctrl(&inbound_win, &prev_button);    // 1
 	win_add_ctrl(&inbound_win, &next_button);    // 2
 	win_add_ctrl(&inbound_win, &back_button);    // 3
@@ -285,6 +286,7 @@ int inventory_in_win()
 			if (cur_inbound != NULL)
 			{
 				bool ok = add_inventory(cur_inbound);
+				inventory_in_popup_win(ok);
 			}
 		}
 	}

@@ -2,6 +2,7 @@
 #include "control.h"
 #include <graphics.h>
 #include <tchar.h>
+#include <stdio.h>
 
 // 通用弹窗
 void popup_show(LPCTSTR title, LPCTSTR message, bool staus)
@@ -39,8 +40,8 @@ void popup_show(LPCTSTR title, LPCTSTR message, bool staus)
 	int messageWidth = textwidth(message);
 	outtextxy(winX + (winW - messageWidth) / 2, winY + 112, message);
 
-	// 提示窗口停留 2 秒后自动关闭
-	Sleep(1000);
+	// 提示窗口停留 1.5 秒后自动关闭
+	Sleep(1500);
 }
 
 // 登录提示窗口
@@ -76,10 +77,12 @@ void reset_popup_win(bool status)
 	if (status)
 	{
 		popup_show(_T("操作成功"), _T("重置密码成功"), status);
+		printf("success\n");
 	}
 	else
 	{
-		popup_show(_T("操作失败"), _T("重置密码失败"), status);
+		popup_show(_T("操作失败"), _T("用户名输入有误失败"), status);
+		printf("fail\n");
 	}
 }
 
@@ -129,5 +132,47 @@ void dispatch_popup_win(bool status)
 	else
 	{
 		popup_show(_T("操作失败"), _T("调度单生成失败"), status);
+	}
+}
+
+// 审核订单弹窗提示
+void audit_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("审核订单通过,订单状态更新为:待出库或被驳回"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("可能原因：文件操作失败，订单出现问题，无待审核订单"), status);
+	}
+}
+
+// 创建订单提示弹窗
+void create_order_popup_win(bool status, const char* order_id)
+{
+	char message[128] = { 0 };
+
+	if (status && strlen(order_id) != 0)
+	{
+		sprintf_s(message, sizeof(message), "创建成功，订单ID：%s", order_id != NULL ? order_id : "");
+		popup_show(_T("操作成功"), message, status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("创建订单失败"), status);
+	}
+}
+
+// 订单入库是否成功订单
+void inventory_in_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("订单入库成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("订单入库失败"), status);
 	}
 }

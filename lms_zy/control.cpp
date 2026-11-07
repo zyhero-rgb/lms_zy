@@ -205,7 +205,6 @@ WINDOW_T window_run(WINDOW_T* win )
 							}
 							len -= remove;
 							c->text[len] = '\0';
-							printf("%s\n", c->text);
 						}
 					}
 					else
@@ -217,7 +216,6 @@ WINDOW_T window_run(WINDOW_T* win )
 						{
 							c->text[len] = (char)ch;
 							c->text[len + 1] = '\0';
-							printf("%s\n", c->text);
 						}
 					}
 					// 每次追加一个字符，就重新绘制改编辑控件

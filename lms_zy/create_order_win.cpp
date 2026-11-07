@@ -305,10 +305,8 @@ int create_order_win()
 				}
 				else
 				{
-					int status = create_new_order(order_win.controls[3].text,order_win.controls[4].text, order_win.controls[5].text,
+					create_new_order(order_win.controls[3].text,order_win.controls[4].text, order_win.controls[5].text,
 						order_win.controls[6].text, order_win.controls[7].text,type,weight,count,volume);
-					create_popup_win(status);
-
 				}
 			}
 			// 清空输入框

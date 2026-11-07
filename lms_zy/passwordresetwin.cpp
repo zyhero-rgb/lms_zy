@@ -2,7 +2,7 @@
 #include "control.h"
 #include <string.h>
 #include "user.h"
-
+#include "popupwin.h"
 
 // 密码重置界面
 int password_reset_win()
@@ -79,10 +79,9 @@ int password_reset_win()
 	};
 	strcpy_s(back_button.text, sizeof(back_button.text), "返回上级");
 
-	// 先添加输入框和按钮，保证索引为 0–2
-	win_add_ctrl(&reset_win, &user_edit);     // 0
-	win_add_ctrl(&reset_win, &reset_button);  // 1
-	win_add_ctrl(&reset_win, &back_button);   // 2
+	win_add_ctrl(&reset_win, &user_edit);     // 0 输入用户名
+	win_add_ctrl(&reset_win, &reset_button);  // 1 确认重置
+	win_add_ctrl(&reset_win, &back_button);   // 2 返回上级
 
 	// 标签最后添加，不影响输入框和按钮索引
 	CONTROL_T title = {
@@ -132,35 +131,30 @@ int password_reset_win()
 	win_add_ctrl(&reset_win, &user_label); // 4
 	win_add_ctrl(&reset_win, &status);     // 5
 
-	reset_win = window_run(&reset_win);
-	// 确定重置按钮
-	if (reset_win.current == 1)
+	while (true)
 	{
-		if (strlen(reset_win.controls[0].text) > 0)
+		reset_win = window_run(&reset_win);
+		// 确定重置按钮
+		if (reset_win.current == 1)
 		{
-			resert_pwd(reset_win.controls[0].text);
+			bool reset_pwd_status = false;
+			reset_pwd_status = resert_pwd(reset_win.controls[0].text);
+			printf("%s\n", reset_win.controls[0].text);
+			reset_popup_win(reset_pwd_status);
 			// 如果是管理员重置自己的密码，则需要退出登录
-			if (strcmp(reset_win.controls[0].text,"admin") == 0)
+			if (strcmp(reset_win.controls[0].text, "admin") == 0)
 			{
 				return 0;
 			}
 			else
 			{
-				return 3;
+				reset_win.controls[0].text[0] = '\0';
 			}
 		}
-		else
+		// 返回上级
+		else if (reset_win.current == 2)
 		{
-			// 输入为空，返回上级
-			printf("user name is null\n");
 			return 3;
 		}
 	}
-
-	// 返回上级
-	if (reset_win.current == 2)
-	{
-		return 3;
-	}
-	return 0;
 }

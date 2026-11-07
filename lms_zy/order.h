@@ -20,7 +20,7 @@
 #define GOODS_COLD       2			// 冷链货物
 #define GOODS_HAZARDOUS  3			// 危险品
 #define GOODS_VALUABLE   4			// 贵重物品
-#define GOODS_BULKY      5			// 大件货物
+#define GOODS_BULKY      5			// 大件货物 
 
 
 extern LNode* order_list;			// 订单数据链表
@@ -54,7 +54,7 @@ void order_data_init();
 void print_order(void* order);
 
 // 创建订单
-bool create_new_order(const char* address_from, const char* address_to, const char* cus_name,
+void create_new_order(const char* address_from, const char* address_to, const char* cus_name,
 	const char* cus_phone, const char* g_name, const int g_type, 
 	const float g_weight, const int g_count, const float g_volumn);
 

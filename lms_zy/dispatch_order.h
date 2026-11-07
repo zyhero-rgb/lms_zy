@@ -1,4 +1,4 @@
-#ifndef _DISPATCH_ORDER_H
+﻿#ifndef _DISPATCH_ORDER_H
 #define _DISPATCH_ORDER_H
 
 
@@ -28,6 +28,6 @@ extern FILE* dispatch_file;
 void dispatch_data_init();
 
 // 生成调度单
-bool generate_dispatch_order(const INVENTORY_T* inven);
+bool generate_dispatch_order(ORDER_T* order);
                                                 
 #endif // ！_DISPATCH_ORDER_H

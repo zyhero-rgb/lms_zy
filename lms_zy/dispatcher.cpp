@@ -32,14 +32,15 @@ int dispatcher_win()
 	};
 
 	const char* items[] = {
-		"车辆管理",
-		"司机管理",
-		"运输调度",
-		"运输跟踪",
-		"订单查询",
-		"退出登录"
+		"添加司机与车辆信息"		// 0
+		"查询司机与车辆信息"		// 1
+		"运输调度",				// 2
+		"运输跟踪",				// 3
+		"调度查询",				// 4
+		"订单查询",				// 5
+		"退出登录"				// 6
 	};
-	const int item_count = 6;
+	const int item_count = 7;
 
 	const int btnW = 400;
 	const int btnH = 50;
@@ -49,7 +50,7 @@ int dispatcher_win()
 	{
 		CONTROL_T btn = {
 			.x = btnX,
-			.y = win_y + 120 + i * 62,
+			.y = win_y + 120 + i * 55,
 			.width = btnW,
 			.height = btnH,
 			.type = BUTTON,
@@ -114,18 +115,28 @@ int dispatcher_win()
 	win_add_ctrl(&win, &status);
 
 	win = window_run(&win);
-
-	// 订单查询
-	if (win.current == 4)
+	// 添加司机车辆
+	if (win.current == 0)
 	{
-		return 12;
+		return 19;
 	}
+	// 运输调度
 	if (win.current == 2)
 	{
 		return 16;
 	}
-	// 退出登录
+	// 调度查询
+	if (win.current == 4)
+	{
+		return 17;
+	}
+	// 订单查询
 	if (win.current == 5)
+	{
+		return 12;
+	}
+	// 退出登录
+	if (win.current == 6)
 	{
 		return 0;
 	}
