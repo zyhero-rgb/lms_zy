@@ -43,11 +43,20 @@ static bool query_order(const char* order_ID = "", const char* cus_name = "")
 {
 	orders_count = 0;
 
-	if (order_list == NULL || order_ID == NULL || cus_name == NULL)
+	if (order_list == NULL)
 	{
 		return false;
 	}
 
+	if (order_ID == NULL)
+	{
+		order_ID = "";
+	}
+
+	if (cus_name == NULL)
+	{
+		cus_name = "";
+	}
 	LNode* temp = order_list->next;
 
 	while (temp != NULL)
@@ -55,16 +64,9 @@ static bool query_order(const char* order_ID = "", const char* cus_name = "")
 		ORDER_T* order = (ORDER_T*)temp->data;
 		if (order != NULL)
 		{
-			bool match = true;
-			if (order_ID[0] != '\0' && strcmp(order->oder_ID, order_ID) != 0)
-			{
-				match = false;
-			}
-			if (cus_name[0] != '\0' && strstr(order->customer_name, cus_name) == NULL)
-			{
-				match = false;
-			}
-			if (match && orders_count < 200)
+			bool id_ok = (order_ID[0] == '\0' || strstr(order->oder_ID, order_ID) != NULL);
+			bool name_ok = (cus_name[0] == '\0' || strstr(order->customer_name, cus_name) != NULL);
+			if (id_ok && name_ok && orders_count < 200)
 			{
 				orders[orders_count++] = order;
 			}

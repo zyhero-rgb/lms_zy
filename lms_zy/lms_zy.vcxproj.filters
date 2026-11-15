@@ -109,6 +109,15 @@
     <ClCompile Include="add_fleet_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
+    <ClCompile Include="fleet_query_win.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="order_outbound.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="order_shipment_tracking_win.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="control.h">
@@ -199,6 +208,15 @@
       <Filter>data</Filter>
     </ClInclude>
     <ClInclude Include="add_fleet_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="fleet_query_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="order_outbound.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="order_shipment_tracking_win.h">
       <Filter>app</Filter>
     </ClInclude>
   </ItemGroup>

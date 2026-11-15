@@ -19,6 +19,9 @@ typedef struct dispatch_t
     char route[256];        // 线路
     char depart_time[20];   // 预计出发
     char arrive_time[20];   // 预计到达
+
+    char outbound_time[20];     // 出库时间
+    char outbound_handler[20];  // 出库经办人
 } DISPATCH_T;
 
 extern LNode* dispatch_list;

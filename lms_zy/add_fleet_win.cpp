@@ -181,7 +181,7 @@ int add_fleet_win()
 
 	CONTROL_T add_button = {
 		.x = win_x + 100,
-		.y = win_y + 360,
+		.y = win_y + 370,
 		.width = 140,
 		.height = 44,
 		.type = BUTTON,
@@ -195,7 +195,7 @@ int add_fleet_win()
 
 	CONTROL_T clear_button = {
 		.x = win_x + 270,
-		.y = win_y + 360,
+		.y = win_y + 370,
 		.width = 140,
 		.height = 44,
 		.type = BUTTON,
@@ -209,7 +209,7 @@ int add_fleet_win()
 
 	CONTROL_T back_button = {
 		.x = win_x + 440,
-		.y = win_y + 360,
+		.y = win_y + 370,
 		.width = 160,
 		.height = 44,
 		.type = BUTTON,
@@ -238,16 +238,19 @@ int add_fleet_win()
 		{
 			char error[128] = { 0 };
 			// 校验输入的信息
-			if (!validate_fleet_input(fleet_win.controls[0].text,fleet_win.controls[1].text,
-				fleet_win.controls[2].text,fleet_win.controls[3].text,
+			if (!validate_fleet_input(fleet_win.controls[0].text,fleet_win.controls[1].text,fleet_win.controls[2].text,fleet_win.controls[3].text,
 				error, sizeof(error)))
 			{
-				MessageBoxA(NULL, error, "输入校验", MB_OK | MB_ICONWARNING);
+				add_fleet_popup_win(false, error);
 				continue;
 			}
 			bool ok = add_driver_vehicle(fleet_win.controls[1].text,fleet_win.controls[0].text,
 				fleet_win.controls[2].text,atoi(fleet_win.controls[3].text));
 			create_popup_win(ok);
+			for (int i = 0; i < 4; i++)
+			{
+				fleet_win.controls[i].text[0] = '\0';
+			}
 		}
 		// 清空
 		else if (fleet_win.current == 5)

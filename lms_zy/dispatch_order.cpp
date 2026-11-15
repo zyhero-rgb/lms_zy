@@ -7,14 +7,6 @@
 #define FLEET_COUNT 5
 #define ORDERS_PER_VEHICLE 50
 
-static const char* fleet[][2] = {
-	{ "沪A12345", "张三" },
-	{ "沪B67890", "李四" },
-	{ "沪C24680", "王五" },
-	{ "沪D13579", "赵六" },
-	{ "沪E24680", "孙七" }
-};
-
 // 加载调度单数据
 void dispatch_data_init()
 {
@@ -34,26 +26,27 @@ void dispatch_data_init()
 static bool dispatch_id_exists(const char* dpt_id)
 {
 	LNode* temp = dispatch_list->next;
-
 	while (temp != NULL)
 	{
 		DISPATCH_T* dpt = (DISPATCH_T*)temp->data;
-
 		if (dpt != NULL && strcmp(dpt->dispatch_id, dpt_id) == 0)
 		{
 			return true;
 		}
-
 		temp = temp->next;
 	}
-
 	return false;
 }
 
 // 寻找可用司机车辆
 static FLEET_T* find_fleet_by_type(const ORDER_T* order)
 {
-	LNode* temp = fleet_list;
+	if (fleet_list == NULL || order == NULL)
+	{
+		return NULL;
+	}
+
+	LNode* temp = fleet_list->next;
 	while (temp != NULL)
 	{
 		FLEET_T* fleet = (FLEET_T*)temp->data;
@@ -63,6 +56,7 @@ static FLEET_T* find_fleet_by_type(const ORDER_T* order)
 		}
 		temp = temp->next;
 	}
+	return NULL;
 }
 
 // 生成调度单
@@ -70,10 +64,12 @@ bool generate_dispatch_order(ORDER_T* order)
 {
 	if (order == NULL)
 	{
+		printf("order is null\n");
 		return false;
 	}
 
 	DISPATCH_T* dpt = (DISPATCH_T*)malloc(sizeof(DISPATCH_T));
+
 	if (dpt == NULL)
 	{
 		printf("malloc failed \n");
@@ -111,10 +107,31 @@ bool generate_dispatch_order(ORDER_T* order)
 	strcpy_s(dpt->order_id, sizeof(dpt->order_id), order->oder_ID); // 复制订单号
 
 	FLEET_T* fleet = find_fleet_by_type(order);
+	if (fleet == NULL)
+	{
+		printf("fleet is null \n");
+		free(dpt);
+		return false;
+	}
 	strcpy_s(dpt->driver, sizeof(dpt->driver), fleet->driver_name); // 司机
 	strcpy_s(dpt->vehicle, sizeof(dpt->vehicle), fleet->plate);		// 车辆
 
 	fleet->vehicle_status = 1; // 标记为不可用
+
+	// 重写订单文件
+	if (fleet_file != NULL)
+	{
+		fclose(fleet_file);
+		fleet_file = NULL;
+	}
+	fopen_s(&fleet_file, fleet_file_name, "wb+");
+	if (fleet_file != NULL)
+	{
+		file_write_list(fleet_file, fleet_list, sizeof(FLEET_T));
+		fflush(fleet_file);
+		fclose(fleet_file);
+	}
+	fopen_s(&fleet_file, fleet_file_name, "rb+");
 
 	char buffer_depart_time[20];
 	sprintf_s(buffer_depart_time, sizeof(buffer_depart_time),"%04d-%02d-%02d %02d:%02d",date.year, date.month, date.day,date.hour, date.mins);

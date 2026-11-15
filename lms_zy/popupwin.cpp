@@ -176,3 +176,58 @@ void inventory_in_popup_win(bool status)
 		popup_show(_T("操作失败"), _T("订单入库失败"), status);
 	}
 }
+
+// 车辆司机查询弹窗提示
+void fleet_query_popup_win(bool status, const char* message)
+{
+	if (status)
+	{
+		popup_show(_T("查询成功"), _T("车辆司机查询成功"), status);
+	}
+	else
+	{
+		popup_show(_T("查询失败"),
+			(message != NULL && message[0] != '\0')
+			? message : _T("请检查查询条件"),
+			status);
+	}
+}
+
+// 订单出库弹窗提示
+void outbound_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("订单出库成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("订单出库失败"), status);
+	}
+}
+
+// 运输状态更新弹窗提示
+void transport_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("运输状态更新成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("运输状态更新失败"), status);
+	}
+}
+
+// 添加司机车辆信息弹窗提示
+void add_fleet_popup_win(bool status, const char* error)
+{
+	char message[128] = { 0 };
+
+	if (!status && strlen(error) != 0)
+	{
+		sprintf_s(message, sizeof(message), "添加失败，：%s", error != NULL ? error : "");
+		popup_show(_T("操作失败"), message, status);
+	}
+	return;
+}

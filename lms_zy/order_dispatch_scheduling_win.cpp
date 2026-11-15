@@ -11,8 +11,18 @@ static ORDER_T* dispatch_orders[200];
 static INVENTORY_T* dispatch_invens[200];
 static int dispatch_count = 0;
 static int dispatch_cur = 0;
-static ORDER_T* cur_dispatch_order = NULL;
-static INVENTORY_T* cur_dispatch_inven = NULL;
+static ORDER_T* cur_dispatch_order = NULL;		// 生成调度单对应的订单
+static INVENTORY_T* cur_dispatch_inven = NULL;	// 库存
+
+static const char* goods_type_names[] = {
+	"未知",
+	"普通货物",
+	"易碎品",
+	"冷链货物",
+	"危险品",
+	"贵重物品",
+	"大件货物"
+};
 
 // 加载“待出库”订单和对应库存
 static void load_dispatch_orders()
@@ -115,6 +125,11 @@ static void draw_dispatch_frame(const WINDOW_T* win)
 		cur_dispatch_order->desired_delivery_time);
 	outtextxy(panelX + 440, orderY + 112, line);
 
+	sprintf_s(line, sizeof(line), "货物类型：%s",
+		goods_type_names[cur_dispatch_order->goods_type]);
+	outtextxy(panelX + 440, orderY + 144, line);
+
+
 	// 调度信息面板
 	const int dispatchY = win->y + 295;
 	const int dispatchH = 210;
@@ -142,7 +157,7 @@ static void draw_dispatch_frame(const WINDOW_T* win)
 
 	settextcolor(RGB(90, 105, 125));
 	outtextxy(panelX + 20, dispatchY + 164,
-		_T("生成后订单状态变为“待运输”，车辆和司机按每 50 单自动分配"));
+		_T("生成后订单状态变为“待运输”，根据订单货物类型自动匹配司机和对应运输车辆"));
 }
 
 // 调度界面
@@ -231,10 +246,10 @@ int order_dispatch_scheduling_win()
 	};
 	strcpy_s(back_button.text, sizeof(back_button.text), "返回上级");
 
-	win_add_ctrl(&dispatch_win, &generate_button); // 0
-	win_add_ctrl(&dispatch_win, &prev_button);    // 1
-	win_add_ctrl(&dispatch_win, &next_button);    // 2
-	win_add_ctrl(&dispatch_win, &back_button);    // 3
+	win_add_ctrl(&dispatch_win, &generate_button);	// 0 生成调度单
+	win_add_ctrl(&dispatch_win, &prev_button);		// 1
+	win_add_ctrl(&dispatch_win, &next_button);		// 2
+	win_add_ctrl(&dispatch_win, &back_button);		// 3
 
 	while (true)
 	{

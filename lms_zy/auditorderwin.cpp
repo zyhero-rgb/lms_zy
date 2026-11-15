@@ -194,6 +194,15 @@ static void draw_audit_info(const WINDOW_T* win)
 	outtextxy(right, row, line);
 }
 
+// 更新审核界面的页码控件
+static void update_audit_page(WINDOW_T* win, int cur, int total)
+{
+	char text[64] = { 0 };
+	sprintf_s(text, sizeof(text), "第 %d / %d 条",
+		total == 0 ? 0 : cur + 1, total);
+	strcpy_s(win->controls[8].text, sizeof(win->controls[8].text), text);
+}
+
 // 订单审核界面
 int audit_order_win()
 {
@@ -384,7 +393,7 @@ int audit_order_win()
 		{
 			cur_order = all_orders - 1;
 		}
-		sprintf_s(page_label.text, sizeof(page_label.text), "第 %d / %d 条", all_orders == 0 ? 0 : cur_order + 1, all_orders);
+		update_audit_page(&audit_win, cur_order, all_orders);
 		audit_win = window_run(&audit_win);
 
 		// 上一个
@@ -399,7 +408,7 @@ int audit_order_win()
 				cur_order = 0;
 			}
 			order = pending_orders[cur_order];
-			sprintf_s(page_label.text, sizeof(page_label.text), "第 %d / %d 条", all_orders == 0 ? 0 : cur_order + 1, all_orders);
+			update_audit_page(&audit_win, cur_order, all_orders);
 		}// 下一个
 		else if (audit_win.current == 4)
 		{
@@ -412,7 +421,7 @@ int audit_order_win()
 				cur_order = 0;
 			}
 			order = pending_orders[cur_order];
-			sprintf_s(page_label.text, sizeof(page_label.text), "第 %d / %d 条", all_orders == 0 ? 0 : cur_order + 1, all_orders);
+			update_audit_page(&audit_win, cur_order, all_orders);
 		}
 		// 通过
 		else if (audit_win.current == 0 )

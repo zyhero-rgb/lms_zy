@@ -125,6 +125,11 @@ int warehouse_worker_win()
 	{
 		return 15;
 	}
+	// 出库管理
+	if (win.current == 1)
+	{
+		return 21;
+	}
 	// 库存查询
 	if (win.current == 2)
 	{

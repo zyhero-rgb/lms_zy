@@ -22,6 +22,7 @@ typedef struct inventory_t
     char last_inbound_time[20];     // 最近入库时间
 }INVENTORY_T;
 
+// 用于库存查询
 typedef struct query_inventory_t
 {
     char order_id[20];          // 订单号

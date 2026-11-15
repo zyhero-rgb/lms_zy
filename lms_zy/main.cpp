@@ -31,6 +31,11 @@
 #include "dispatch_order_query_win.h"
 #include "inventory_query_win.h"
 #include "add_fleet_win.h"
+#include "fleet_query_win.h"
+#include "order_outbound.h"
+#include "fleet.h"
+#include "order_shipment_tracking_win.h"
+
 
 LNode* user_list = NULL;
 FILE* user_file = NULL;
@@ -62,9 +67,9 @@ int main()
 	order_data_init();
 	inventory_data_init();
 	dispatch_data_init();
+	fleet_data_init();
 
 	printList(user_list,print_user);
-	printList(order_list, print_order);
 
 	initgraph(WIN_WIDTH, WIN_HEIGHT);
 	init_bk_image(_T("d:/Users/人擦/Desktop/devc++/项目/images/bk.png"));
@@ -73,8 +78,8 @@ int main()
 	window_handler wins[] = { startWin,loginWin,adminwin,system_manage_win ,createUer_win ,password_reset_win ,search_user_win ,
 								customer_service_win ,dispatcher_win ,warehouse_worker_win ,audit_order_win ,create_order_win
 									//       7                    8                 9               10					11
-								,	order_query_win	, order_manage_win,order_modify_win,inventory_in_win,order_dispatch_scheduling_win,dispatch_order_query_win,inventory_query_win ,add_fleet_win};
-									//        12           13                14                      15                 16                         17                   18             19
+								,	order_query_win	, order_manage_win,order_modify_win,inventory_in_win,order_dispatch_scheduling_win,dispatch_order_query_win,inventory_query_win ,add_fleet_win,fleet_query_win,order_outbound_win,order_shipment_tracking_win};
+									//        12           13                14                      15                 16                         17                   18             19            20             21                 22
 							
 
 	int cur_win = 0;

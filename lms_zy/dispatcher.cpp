@@ -8,7 +8,7 @@
 int dispatcher_win()
 {
 	const int winWid = 720;
-	const int winHgh = 600;
+	const int winHgh = 650;
 	const int win_x = (WIN_WIDTH - winWid) / 2;
 	const int win_y = (WIN_HEIGHT - winHgh) / 2;
 
@@ -32,15 +32,16 @@ int dispatcher_win()
 	};
 
 	const char* items[] = {
-		"添加司机与车辆信息"		// 0
-		"查询司机与车辆信息"		// 1
-		"运输调度",				// 2
-		"运输跟踪",				// 3
-		"调度查询",				// 4
-		"订单查询",				// 5
-		"退出登录"				// 6
+		"添加司机与车辆信息",		// 0
+		"查询司机与车辆信息",		// 1
+		"调度单生成",				// 2
+		"订单出库",				// 3			
+		"运输跟踪",				// 4
+		"调度查询",				// 5
+		"订单查询",				// 6
+		"退出登录"				// 7
 	};
-	const int item_count = 7;
+	const int item_count = 8;
 
 	const int btnW = 400;
 	const int btnH = 50;
@@ -120,23 +121,38 @@ int dispatcher_win()
 	{
 		return 19;
 	}
-	// 运输调度
+	// 查询司机车辆
+	if (win.current == 1)
+	{
+		return 20;
+	}
+	// 调度单生成
 	if (win.current == 2)
 	{
 		return 16;
 	}
-	// 调度查询
+	// 订单运输
+	if (win.current == 3)
+	{
+		return 21;
+	}
+	// 运输跟踪
 	if (win.current == 4)
+	{
+		return 22;
+	}
+	// 调度查询
+	if (win.current == 5)
 	{
 		return 17;
 	}
 	// 订单查询
-	if (win.current == 5)
+	if (win.current == 6)
 	{
 		return 12;
 	}
 	// 退出登录
-	if (win.current == 6)
+	if (win.current == 7)
 	{
 		return 0;
 	}

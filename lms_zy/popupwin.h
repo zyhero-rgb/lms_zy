@@ -1,4 +1,4 @@
-#ifndef _POPUPWIN_H
+﻿#ifndef _POPUPWIN_H
 #define _POPUPWIN_H
 
 // 登录提示弹窗
@@ -30,5 +30,17 @@ void create_order_popup_win(bool status, const char* order_id = "");
 
 // 订单入库是否成功订单
 void inventory_in_popup_win(bool status);
+
+// 车辆司机查询弹窗提示
+void fleet_query_popup_win(bool status, const char* message = "");
+
+// 添加司机车辆信息弹窗提示
+void add_fleet_popup_win(bool status, const char* error = "");
+
+// 订单出库弹窗提示
+void outbound_popup_win(bool status);
+
+// 运输状态更新弹窗提示
+void transport_popup_win(bool status);
 #endif
 																									
