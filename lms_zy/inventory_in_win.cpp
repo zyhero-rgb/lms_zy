@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <windows.h>
-#include "popupwin.h"
+#include "popup_win.h"
 
 static ORDER_T* inbound_orders[200];
 static int inbound_count = 0;
@@ -90,8 +90,7 @@ static void draw_inbound_frame(const WINDOW_T* win)
 	{
 		settextcolor(RGB(100, 115, 135));
 		const char* empty = "暂无待入库订单";
-		outtextxy(panelX + (panelW - textwidth(empty)) / 2,
-			panelY + (panelH - textheight(empty)) / 2, empty);
+		outtextxy(panelX + (panelW - textwidth(empty)) / 2,panelY + (panelH - textheight(empty)) / 2, empty);
 		return;
 	}
 
@@ -146,6 +145,13 @@ static void draw_inbound_frame(const WINDOW_T* win)
 
 	sprintf_s(line, sizeof(line), "收货地址：%s", cur_inbound->shipping_address);
 	outtextxy(left, row + gap * 6, line);
+
+	// 页码提示
+	settextstyle(16, 0, _T("Microsoft YaHei"));
+	settextcolor(RGB(90, 105, 125));
+	sprintf_s(line, sizeof(line), "第 %d / %d 条",
+		inbound_cur + 1, inbound_count);
+	outtextxy(panelX + panelW - 180, panelY + panelH - 30, line);
 }
 
 int inventory_in_win()
@@ -287,6 +293,12 @@ int inventory_in_win()
 			{
 				bool ok = add_inventory(cur_inbound);
 				inventory_in_popup_win(ok);
+
+				// 入库成功后重新加载待入库订单，避免界面继续显示已入库订单
+				if (ok)
+				{
+					load_inbound_orders();
+				}
 			}
 		}
 	}

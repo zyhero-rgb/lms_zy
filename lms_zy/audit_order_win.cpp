@@ -1,10 +1,10 @@
-﻿#include "auditorderwin.h"
+﻿#include "audit_order_win.h"
 #include "control.h"
 #include "order.h"
 #include <stdio.h>
 #include <string.h>
 #include "file.h"
-#include "popupwin.h"
+#include "popup_win.h"
 
 
 static ORDER_T* pending_orders[200];	// 所有待审核订单

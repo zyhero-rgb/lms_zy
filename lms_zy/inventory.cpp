@@ -177,11 +177,12 @@ bool add_inventory(ORDER_T* order)
 	// 记录入库时间
 	DATE_T date = get_time();
 	char inbound_time[20] = { 0 };
-	sprintf_s(inbound_time, sizeof(inbound_time),
-		"%04d-%02d-%02d %02d:%02d:%02d",
+	char date_buffer[20] = { 0 };
+	sprintf_s(date_buffer, sizeof(date_buffer), "%04d%02d%02d", date.year, date.month, date.day);
+
+	sprintf_s(inbound_time, sizeof(inbound_time), "%04d-%02d-%02d %02d:%02d:%02d",
 		date.year, date.month, date.day,
 		date.hour, date.mins, date.scds);
-
 	// 查找是否创建了改货位结构体
 	INVENTORY_T* item = find_inventory_by_type(order->goods_type);
 	if (item == NULL)
@@ -191,11 +192,12 @@ bool add_inventory(ORDER_T* order)
 		{
 			return false;
 		}
-
 		memset(item, 0, sizeof(INVENTORY_T));
+
 		// 记录货位编号和存储的货物类型，根据存储的货物类型一一对应
 		strcpy_s(item->location, sizeof(item->location),type_locations[order->goods_type]);
 		item->goods_type = order->goods_type;
+
 		// 记录第一次入库订单的时间
 		strcpy_s(item->first_inbound_time, sizeof(item->first_inbound_time),inbound_time);
 		insertNode_Tail(inventory_list, item);
@@ -207,20 +209,24 @@ bool add_inventory(ORDER_T* order)
 		printf("location is full\n");
 		return false;
 	}
+
 	// 记录入库订单的ID和订单入库时间
 	strcpy_s(item->order_ids[item->order_count],sizeof(item->order_ids[item->order_count]), order->oder_ID);
 	strcpy_s(item->order_times[item->order_count],sizeof(item->order_times[item->order_count]), inbound_time);
+
 	// 货位订单数和货物数量对应增加
 	item->order_count++;
 	item->goods_count += order->goods_count;
 	strcpy_s(item->last_inbound_time, sizeof(item->last_inbound_time),inbound_time);
+	strcpy_s(order->inbound_time, sizeof(order->inbound_time), inbound_time);
 
 	if (!rewrite_inventory_file())
 	{
 		return false;
 	}
+
 	// 订单状态变为待出库
-	order->order_status = ORDER_PENDING_OUTBOUND;  /* 因为修改了订单状态，存储订单和库存的文件都需要重写*/
+	order->order_status = ORDER_PENDING_OUTBOUND; 
 	if (!rewrite_order_file())
 	{
 		return false;

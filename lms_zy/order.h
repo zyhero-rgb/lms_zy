@@ -44,7 +44,10 @@ typedef struct oredr_t
 	int goods_count;				// 数量
 	float goods_volume;				// 体积
 	
+	char indounded_time[20];		// 入库时间
+	char completed_time[20];		// 完成时间
 	char rejected_reason[100];		// 驳回理由
+	char inbound_time[20];			// 入库时间
 }ORDER_T;
 
 // 初始化几个订单数据
@@ -57,7 +60,7 @@ void print_order(void* order);
 void create_new_order(const char* address_from, const char* address_to, const char* cus_name,
 	const char* cus_phone, const char* g_name, const int g_type, 
 	const float g_weight, const int g_count, const float g_volumn);
-
-
+// 通过订单号寻找id
+ORDER_T* find_order_by_id(const char* id);
 
 #endif

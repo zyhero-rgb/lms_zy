@@ -1,8 +1,8 @@
-﻿#include "passwordresetwin.h"
+﻿#include "password_reset_win.h"
 #include "control.h"
 #include <string.h>
 #include "user.h"
-#include "popupwin.h"
+#include "popup_win.h"
 
 // 密码重置界面
 int password_reset_win()

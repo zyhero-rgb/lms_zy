@@ -5,7 +5,7 @@
 #include <ctype.h>
 #include <stdlib.h>
 #include <windows.h>
-#include "popupwin.h"
+#include "popup_win.h"
 // 绘制添加车辆司机界面的标题、标签和提示
 static void draw_add_fleet_frame(const WINDOW_T* win)
 {
@@ -35,8 +35,7 @@ static void draw_add_fleet_frame(const WINDOW_T* win)
 
 	settextcolor(RGB(120, 200, 255));
 	settextstyle(16, 0, _T("Microsoft YaHei"));
-	outtextxy(win->x + 390, win->y + 272,
-		_T("0普通 1易碎 2冷链 3危险 4贵重 5大件"));
+	outtextxy(win->x + 390, win->y + 272, _T("0普通 1易碎 2冷链 3危险 4贵重 5大件"));
 }
 
 // 判断字符串是否全部为数字

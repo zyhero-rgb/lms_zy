@@ -4,7 +4,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "user.h"
-#include "popupwin.h"
+#include "popup_win.h"
 
 
 static ORDER_T* orders[200];

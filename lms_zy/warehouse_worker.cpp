@@ -37,7 +37,7 @@ int warehouse_worker_win()
 		"库存查询",
 		"盘点管理",
 		"订单查询",
-		"退出登录"
+		"返回上级"
 	};
 	const int item_count = 6;
 
@@ -135,9 +135,14 @@ int warehouse_worker_win()
 	{
 		return 18;
 	}
-	// 退出登录
+	// 返回上级
 	if (win.current == 5)
 	{
+		// 管理员进入仓储管理时返回管理员工作台
+		if (current != NULL && current->role == 1)
+		{
+			return 2;
+		}
 		return 0;
 	}
 	return 0;

@@ -1,7 +1,7 @@
 ﻿#include "fleet_query_win.h"
 #include "control.h"
 #include "fleet.h"
-#include "popupwin.h"
+#include "popup_win.h"
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -102,6 +102,12 @@ static void draw_fleet_query(const WINDOW_T* win)
 	outtextxy(win->x + 420, win->y + 90, _T("司机姓名"));
 	outtextxy(win->x + 50, win->y + 150, _T("可承运类型"));
 	outtextxy(win->x + 350, win->y + 150, _T("状态"));
+
+	// 类型和状态输入提示
+	settextstyle(14, 0, _T("Microsoft YaHei"));
+	settextcolor(RGB(120, 200, 255));
+	outtextxy(win->x + 50, win->y + 190,
+		_T("类型：0普通 1易碎 2冷链 3危险 4贵重 5大件    状态：0空闲 1占用"));
 
 	// 结果面板
 	const int x = win->x + 40;
@@ -365,11 +371,13 @@ int fleet_query_win()
 				}
 			}
 
-			fleets_query(
+			bool ok = fleets_query(
 				query_win.controls[0].text,
 				query_win.controls[1].text,
 				type,
 				status);
+
+			fleet_query_popup_win(ok);
 		}
 		// 清空
 		else if (query_win.current == 5)

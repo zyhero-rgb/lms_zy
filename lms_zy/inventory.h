@@ -10,16 +10,16 @@
 // 库存结构体，一个货位对应一类货物，数量累加
 typedef struct inventory_t
 {
-    char location[20];              // 货位号
-    int  goods_type;                // 货物类型
-    int  goods_count;               // 当前库存总商品数量
+    char location[20];                              // 货位号
+    int  goods_type;                                // 货物类型
+    int  goods_count;                               // 当前库存总商品数量
 
     char order_ids[MAX_ORDERS_PER_LOCATION][20];    // 关联订单号
     char order_times[MAX_ORDERS_PER_LOCATION][20];  // 每单入库时间
     int  order_count;                               // 关联订单数
 
-    char first_inbound_time[20];    // 首次入库时间
-    char last_inbound_time[20];     // 最近入库时间
+    char first_inbound_time[20];                    // 首次入库时间
+    char last_inbound_time[20];                     // 最近入库时间
 }INVENTORY_T;
 
 // 用于库存查询

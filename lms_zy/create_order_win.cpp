@@ -2,7 +2,7 @@
 #include "control.h"
 #include <string.h>
 #include "order.h"
-#include "popupwin.h"
+#include "popup_win.h"
 #include <stdlib.h>
 #include "user.h"
 

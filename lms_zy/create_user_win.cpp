@@ -1,9 +1,9 @@
 ﻿#include <stdio.h>
 #include <string.h>
-#include "createuserwin.h"
+#include "create_user_win.h"
 #include "control.h"
 #include "user.h"
-#include "popupwin.h"
+#include "popup_win.h"
 
 // 创建角色/用户窗口
 int createUer_win()

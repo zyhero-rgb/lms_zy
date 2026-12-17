@@ -42,5 +42,20 @@ void outbound_popup_win(bool status);
 
 // 运输状态更新弹窗提示
 void transport_popup_win(bool status);
+
+// 统计文件导出弹窗提示
+void export_order_popup_win(bool status);
+
+// 导出库存统计报表提示
+void export_inventory_popup_win(bool status);
+
+// 导出运输统计报表提示
+void export_dispatch_popup_win(bool status);
+
+// 库存查询结果弹窗提示
+void inventory_query_popup_win(bool status);
+
+// 调度单查询结果弹窗提示
+void dispatch_query_popup_win(bool status);
 #endif
 																									

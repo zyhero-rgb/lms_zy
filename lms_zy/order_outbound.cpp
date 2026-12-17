@@ -5,7 +5,7 @@
 #include "dispatch_order.h"
 #include "file.h"
 #include "date.h"
-#include "popupwin.h"
+#include "popup_win.h"
 #include "user.h"
 #include <string.h>
 #include <stdio.h>
@@ -13,27 +13,6 @@
 static DISPATCH_T* dispatch[601];
 static int dispatch_count = 0;
 static int dispatch_cur = 0;
-
-// 根据订单号查找订单
-static ORDER_T* find_order_by_id(const char* id)
-{
-	if (id == NULL || order_list == NULL)
-	{
-		return NULL;
-	}
-
-	LNode* temp = order_list->next;
-	while (temp != NULL)
-	{
-		ORDER_T* order = (ORDER_T*)temp->data;
-		if (order != NULL && strcmp(order->oder_ID, id) == 0)
-		{
-			return order;
-		}
-		temp = temp->next;
-	}
-	return NULL;
-}
 
 // 从库存货位中删除订单号和入库时间
 static bool remove_order_from_inventory(INVENTORY_T* inven, const char* order_id)
@@ -207,6 +186,7 @@ static bool order_outbound(const char* handler)
 		return false;
 	}
 
+	// 订单和库存
 	ORDER_T* order = find_order_by_id(d->order_id);
 	INVENTORY_T* inven = find_inventory_by_order_id(d->order_id);
 
@@ -214,17 +194,14 @@ static bool order_outbound(const char* handler)
 	{
 		return false;
 	}
-
 	if (order->order_status != ORDER_PENDING_TRANSPORT)
 	{
 		return false;
 	}
-
 	if (inven->goods_count < order->goods_count)
 	{
 		return false;
 	}
-
 	if (!remove_order_from_inventory(inven, d->order_id))
 	{
 		return false;
@@ -240,9 +217,9 @@ static bool order_outbound(const char* handler)
 
 	order->order_status = ORDER_IN_TRANSIT;
 
+	// 添加出库时间和
 	DATE_T date = get_time();
-	sprintf_s(d->outbound_time, sizeof(d->outbound_time),
-		"%04d-%02d-%02d %02d:%02d:%02d",
+	sprintf_s(d->outbound_time, sizeof(d->outbound_time),"%04d-%02d-%02d %02d:%02d:%02d",
 		date.year, date.month, date.day,
 		date.hour, date.mins, date.scds);
 	strcpy_s(d->outbound_handler, sizeof(d->outbound_handler), handler);
@@ -268,8 +245,7 @@ static void draw_outbound_frame(const WINDOW_T* win)
 		settextcolor(RGB(210, 224, 242));
 		settextstyle(22, 0, _T("Microsoft YaHei"));
 		const char* empty = "暂无待出库订单";
-		outtextxy(win->x + (win->width - textwidth(empty)) / 2,
-			win->y + 280, empty);
+		outtextxy(win->x + (win->width - textwidth(empty)) / 2, win->y + 280, empty);
 		return;
 	}
 
@@ -372,9 +348,12 @@ int order_outbound_win()
 	};
 
 	CONTROL_T confirm_button = {
-		.x = win_x + 40, .y = win_y + 380,
-		.width = 150, .height = 40,
-		.type = BUTTON, .state = 0,
+		.x = win_x + 40, 
+		.y = win_y + 380,
+		.width = 150, 
+		.height = 40,
+		.type = BUTTON, 
+		.state = 0,
 		.defaultColor = btnColor_default,
 		.focusColor = btnColor_focus,
 		.textColor = btnTextColor,
@@ -383,9 +362,12 @@ int order_outbound_win()
 	strcpy_s(confirm_button.text, sizeof(confirm_button.text), "确认出库");
 
 	CONTROL_T prev_button = {
-		.x = win_x + 220, .y = win_y + 380,
-		.width = 110, .height = 40,
-		.type = BUTTON, .state = 0,
+		.x = win_x + 220, 
+		.y = win_y + 380,
+		.width = 110, 
+		.height = 40,
+		.type = BUTTON, 
+		.state = 0,
 		.defaultColor = btnColor_default,
 		.focusColor = btnColor_focus,
 		.textColor = btnTextColor,
@@ -394,9 +376,12 @@ int order_outbound_win()
 	strcpy_s(prev_button.text, sizeof(prev_button.text), "上一条");
 
 	CONTROL_T next_button = {
-		.x = win_x + 350, .y = win_y + 380,
-		.width = 110, .height = 40,
-		.type = BUTTON, .state = 0,
+		.x = win_x + 350, 
+		.y = win_y + 380,
+		.width = 110, 
+		.height = 40,
+		.type = BUTTON, 
+		.state = 0,
 		.defaultColor = btnColor_default,
 		.focusColor = btnColor_focus,
 		.textColor = btnTextColor,
@@ -405,9 +390,12 @@ int order_outbound_win()
 	strcpy_s(next_button.text, sizeof(next_button.text), "下一条");
 
 	CONTROL_T back_button = {
-		.x = win_x + 480, .y = win_y + 380,
-		.width = 140, .height = 40,
-		.type = BUTTON, .state = 0,
+		.x = win_x + 480, 
+		.y = win_y + 380,
+		.width = 140, 
+		.height = 40,
+		.type = BUTTON, 
+		.state = 0,
 		.defaultColor = btnColor_default,
 		.focusColor = btnColor_focus,
 		.textColor = btnTextColor,
@@ -471,7 +459,7 @@ int order_outbound_win()
 		// 返回上级
 		else if (outbound_win.current == 3)
 		{
-			return 8;
+			return 9;
 		}
 	}
 

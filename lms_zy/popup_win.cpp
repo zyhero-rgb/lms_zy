@@ -1,4 +1,4 @@
-﻿#include "popupwin.h"
+﻿#include "popup_win.h"
 #include "control.h"
 #include <graphics.h>
 #include <tchar.h>
@@ -76,7 +76,7 @@ void reset_popup_win(bool status)
 {
 	if (status)
 	{
-		popup_show(_T("操作成功"), _T("重置密码成功"), status);
+		popup_show(_T("操作成功"), _T("重置密码成功，新密码为：88888888"), status);
 		printf("success\n");
 	}
 	else
@@ -230,4 +230,69 @@ void add_fleet_popup_win(bool status, const char* error)
 		popup_show(_T("操作失败"), message, status);
 	}
 	return;
+}
+
+// 统计文件导出弹窗提示
+void export_order_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("导出订单数据文件成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("导出订单数据文件失败"), status);
+	}
+}
+
+// 导出库存统计报表提示
+void export_inventory_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("导出库存统计数据成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("导出库存统计数据失败"), status);
+	}
+}
+
+// 导出运输统计报表提示
+void export_dispatch_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("操作成功"), _T("导出运输统计数据成功"), status);
+	}
+	else
+	{
+		popup_show(_T("操作失败"), _T("导出运输统计数据失败"), status);
+	}
+}
+
+// 库存查询结果弹窗提示
+void inventory_query_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("查询成功"), _T("库存查询成功"), status);
+	}
+	else
+	{
+		popup_show(_T("查询失败"), _T("没有找到符合条件的库存，请检查查询条件"), status);
+	}
+}
+
+// 调度单查询结果弹窗提示
+void dispatch_query_popup_win(bool status)
+{
+	if (status)
+	{
+		popup_show(_T("查询成功"), _T("调度单查询成功"), status);
+	}
+	else
+	{
+		popup_show(_T("查询失败"), _T("没有找到符合条件的调度单，请检查调度单号"), status);
+	}
 }

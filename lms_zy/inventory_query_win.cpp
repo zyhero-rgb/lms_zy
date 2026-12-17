@@ -1,7 +1,7 @@
 ﻿#include "inventory_query_win.h"
 #include "control.h"
 #include "inventory.h"
-#include "popupwin.h"
+#include "popup_win.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -10,31 +10,6 @@ static int inventory_count = 0;   // 查询结果条数
 static int all_pages = 0;
 static int cur_page = 0;
 static const int per_page = 4;
-
-// 按照订单号查询订单
-static ORDER_T* find_order_by_id(const char* order_id)
-{
-	if (order_list == NULL || order_id == NULL)
-	{
-		return NULL;
-	}
-
-	LNode* temp = order_list->next;
-
-	while (temp != NULL)
-	{
-		ORDER_T* order = (ORDER_T*)temp->data;
-
-		if (order != NULL && strcmp(order->oder_ID, order_id) == 0)
-		{
-			return order;
-		}
-
-		temp = temp->next;
-	}
-
-	return NULL;
-}
 
 // 货物类型文字转数字
 static int parse_goods_type(const char* text)
@@ -50,6 +25,12 @@ static int parse_goods_type(const char* text)
 	if (strcmp(text, "危险品") == 0 || strcmp(text, "危险") == 0) return 3;
 	if (strcmp(text, "贵重物品") == 0 || strcmp(text, "贵重") == 0) return 4;
 	if (strcmp(text, "大件货物") == 0 || strcmp(text, "大件") == 0) return 5;
+
+	// 兼容直接输入数字 0-5
+	if (strlen(text) == 1 && text[0] >= '0' && text[0] <= '5')
+	{
+		return text[0] - '0';
+	}
 
 	return -1;
 }
@@ -158,6 +139,12 @@ static void draw_inventory_query(const WINDOW_T* win)
 	outtextxy(win->x + 50, win->y + 80, _T("货位编号"));
 	outtextxy(win->x + 430, win->y + 80, _T("货物类型"));
 	outtextxy(win->x + 50, win->y + 140, _T("货物名称"));
+
+	// 货物类型输入提示
+	settextstyle(14, 0, _T("Microsoft YaHei"));
+	settextcolor(RGB(120, 200, 255));
+	outtextxy(win->x + 430, win->y + 116,
+		_T("0普通 1易碎 2冷链 3危险 4贵重 5大件"));
 
 	// 结果面板
 	const int x = win->x + 40;
@@ -388,11 +375,14 @@ int inventory_query_win()
 				type = parse_goods_type(query_win.controls[1].text);
 				if (type == -1)
 				{
-					queryorder_popup_win(false);
+					inventory_query_popup_win(false);
 					continue;
 				}
 			}
-			inventory_query(query_win.controls[0].text,query_win.controls[2].text,type);
+
+			bool ok = inventory_query(query_win.controls[0].text,
+				query_win.controls[2].text, type);
+			inventory_query_popup_win(ok);
 		}
 		// 返回仓储员工作台
 		else if (query_win.current == 4)

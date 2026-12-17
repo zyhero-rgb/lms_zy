@@ -1,4 +1,4 @@
-﻿#include "systemmanagewin.h"
+﻿#include "system_manage_win.h"
 #include "control.h"
 #include <string.h>
 
@@ -88,10 +88,10 @@ int system_manage_win()
 	strcpy_s(btn_back.text, sizeof(btn_back.text), "返回");
 
 	// 先添加按钮，保证按钮索引为 0–3
-	win_add_ctrl(&system_win, &btn_create_role); // 0
-	win_add_ctrl(&system_win, &btn_query_user);  // 1
-	win_add_ctrl(&system_win, &btn_reset_pwd);   // 2
-	win_add_ctrl(&system_win, &btn_back);        // 3
+	win_add_ctrl(&system_win, &btn_create_role); // 0 创建角色
+	win_add_ctrl(&system_win, &btn_query_user);  // 1 查询角色
+	win_add_ctrl(&system_win, &btn_reset_pwd);   // 2 重置密码
+	win_add_ctrl(&system_win, &btn_back);        // 3 返回上级
 
 	// 标题和状态提示最后添加，不影响按钮索引
 	CONTROL_T title = {
@@ -136,9 +136,14 @@ int system_manage_win()
 	{
 		return 5;
 	}
+	// 查询角色
 	if (system_win.current == 1)
 	{
 		return 6;
+	}
+	if (system_win.current == 3)
+	{
+		return 2;
 	}
 	return 0;
 }

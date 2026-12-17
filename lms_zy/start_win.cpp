@@ -1,8 +1,8 @@
-﻿#include "startwin.h"
+﻿#include "start_win.h"
 #include "control.h"
 #include <string.h>
 #include "user.h"
-#include "popupwin.h"
+#include "popup_win.h"
 
 int startWin()
 {

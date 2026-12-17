@@ -1,6 +1,7 @@
 ﻿#include "control.h"
 #include "dispatch_order_query_win.h"
 #include "dispatch_order.h"
+#include "popup_win.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -28,7 +29,7 @@ static int dispatch_order_query(const char* dispatch_id, int max_count)
 		if (dpt != NULL && dpt_count < max_count)
 		{
 			if (strlen(dispatch_id) == 0 ||
-				strcmp(dpt->dispatch_id, dispatch_id) == 0)
+				strstr(dpt->dispatch_id, dispatch_id) != NULL)
 			{
 				dispatchs[dpt_count] = dpt;
 				dpt_count++;
@@ -341,8 +342,9 @@ int dispatch_order_query_win()
 		// 查询
 		if (query_win.current == 1)
 		{
-			dispatch_order_query(query_win.controls[0].text, 200);
+			int count = dispatch_order_query(query_win.controls[0].text, 200);
 			cur_page = 0;
+			dispatch_query_popup_win(count > 0);
 		}
 		// 清空
 		else if (query_win.current == 2)

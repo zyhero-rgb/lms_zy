@@ -28,7 +28,7 @@
     <ClCompile Include="logwin.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="startwin.cpp">
+    <ClCompile Include="start_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
     <ClCompile Include="file.cpp">
@@ -40,22 +40,22 @@
     <ClCompile Include="list.cpp">
       <Filter>data</Filter>
     </ClCompile>
-    <ClCompile Include="adminwin.cpp">
+    <ClCompile Include="admin_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="auditorderwin.cpp">
+    <ClCompile Include="audit_order_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="systemmanagewin.cpp">
+    <ClCompile Include="system_manage_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="createuserwin.cpp">
+    <ClCompile Include="create_user_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="passwordresetwin.cpp">
+    <ClCompile Include="password_reset_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
-    <ClCompile Include="searchuserwin.cpp">
+    <ClCompile Include="searche_user_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
     <ClCompile Include="warehouse_worker.cpp">
@@ -70,7 +70,7 @@
     <ClCompile Include="order.cpp">
       <Filter>data</Filter>
     </ClCompile>
-    <ClCompile Include="popupwin.cpp">
+    <ClCompile Include="popup_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
     <ClCompile Include="create_order_win.cpp">
@@ -118,6 +118,18 @@
     <ClCompile Include="order_shipment_tracking_win.cpp">
       <Filter>app</Filter>
     </ClCompile>
+    <ClCompile Include="statistical_analysis_win.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="order_summary_win.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="inventory_summary_win.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="dispatch_summary.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="control.h">
@@ -129,7 +141,7 @@
     <ClInclude Include="loginwin.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="startwin.h">
+    <ClInclude Include="start_win.h">
       <Filter>app</Filter>
     </ClInclude>
     <ClInclude Include="user.h">
@@ -141,22 +153,22 @@
     <ClInclude Include="list.h">
       <Filter>data</Filter>
     </ClInclude>
-    <ClInclude Include="adminwin.h">
+    <ClInclude Include="admin_win.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="auditorderwin.h">
+    <ClInclude Include="audit_order_win.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="systemmanagewin.h">
+    <ClInclude Include="system_manage_win.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="createuserwin.h">
+    <ClInclude Include="create_user_win.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="passwordresetwin.h">
+    <ClInclude Include="password_reset_win.h">
       <Filter>app</Filter>
     </ClInclude>
-    <ClInclude Include="searchuserwin.h">
+    <ClInclude Include="search_user_win.h">
       <Filter>app</Filter>
     </ClInclude>
     <ClInclude Include="warehouse_worker.h">
@@ -171,7 +183,7 @@
     <ClInclude Include="order.h">
       <Filter>data</Filter>
     </ClInclude>
-    <ClInclude Include="popupwin.h">
+    <ClInclude Include="popup_win.h">
       <Filter>app</Filter>
     </ClInclude>
     <ClInclude Include="create_order_win.h">
@@ -217,6 +229,18 @@
       <Filter>app</Filter>
     </ClInclude>
     <ClInclude Include="order_shipment_tracking_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="statistical_analysis_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="order_summary_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="inventory_summary_win.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="dispatch_summary.h">
       <Filter>app</Filter>
     </ClInclude>
   </ItemGroup>

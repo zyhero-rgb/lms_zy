@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <mutex>
 #include <time.h>
-#include "popupwin.h"
+#include "popup_win.h"
 
 // 货物类型
 static const char* goods_type_names[] = {
@@ -258,4 +258,27 @@ void create_new_order(const char* address_from, const char* address_to, const ch
 	insertNode_Tail(order_list, order);
 	file_add(order_file, sizeof(ORDER_T), order);
 	create_order_popup_win(true,buffer_ID);
+}
+
+
+// 通过订单号寻找id
+ORDER_T* find_order_by_id(const char* id)
+{
+	if (order_list == NULL)
+	{
+		printf("load data unsuccessfully\n");
+		return NULL;
+	}
+	// 根据订单号查找对应订单
+	LNode* temp = order_list->next;
+	while (temp != NULL)
+	{
+		ORDER_T* order = (ORDER_T*)temp->data;
+		if (order != NULL && strcmp(order->oder_ID, id) == 0)
+		{
+			return order;
+		}
+		temp = temp->next;
+	}
+	return NULL;
 }

@@ -34,14 +34,13 @@ int dispatcher_win()
 	const char* items[] = {
 		"添加司机与车辆信息",		// 0
 		"查询司机与车辆信息",		// 1
-		"调度单生成",				// 2
-		"订单出库",				// 3			
-		"运输跟踪",				// 4
-		"调度查询",				// 5
-		"订单查询",				// 6
-		"退出登录"				// 7
+		"调度单生成",				// 2			
+		"运输跟踪",				// 3
+		"调度查询",				// 4
+		"订单查询",				// 5
+		"返回上级"				// 6
 	};
-	const int item_count = 8;
+	const int item_count = 7;
 
 	const int btnW = 400;
 	const int btnH = 50;
@@ -131,30 +130,29 @@ int dispatcher_win()
 	{
 		return 16;
 	}
-	// 订单运输
-	if (win.current == 3)
-	{
-		return 21;
-	}
 	// 运输跟踪
-	if (win.current == 4)
+	if (win.current == 3)
 	{
 		return 22;
 	}
 	// 调度查询
-	if (win.current == 5)
+	if (win.current == 4)
 	{
 		return 17;
 	}
 	// 订单查询
-	if (win.current == 6)
+	if (win.current == 5)
 	{
 		return 12;
 	}
-	// 退出登录
-	if (win.current == 7)
+	// 返回上级
+	if (win.current == 6)
 	{
+		// 管理员进入运输管理时返回管理员工作台
+		if (current != NULL && current->role == 1)
+		{
+			return 2;
+		}
 		return 0;
 	}
-	return 0;
 }

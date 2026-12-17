@@ -1,4 +1,4 @@
-#ifndef _CONTROL_H
+﻿#ifndef _CONTROL_H
 #define _CONTROL_H
 
 #include <graphics.h>
@@ -43,6 +43,10 @@ typedef struct window_t
 	COLORREF bgColor;   // 背景色
 	void (*draw_table)(const struct window_t* win);
 }WINDOW_T;
+
+// 方向键切换焦点时的重绘控制，不改窗口结构体
+extern bool g_redraw_on_focus;
+extern bool g_focus_redraw;
 
 
 // 控件显示函数

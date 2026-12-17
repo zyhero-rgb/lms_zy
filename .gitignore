@@ -26,6 +26,12 @@ Release/
 # Runtime data
 usertext.txt
 *.dat
+data/
+exports/
+*.bak
+
+# Personal files
+resume/
 
 # Misc
 *.tmp

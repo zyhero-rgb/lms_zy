@@ -6,11 +6,11 @@
 #include "user.h"
 
 // 存储用户数据和订单数据的文件名
-const char* file_name_name = "usertext.txt";
-const char* order_file_name = "ordertext.txt";
-const char* inventory_file_name = "inventory.txt";
-const char* dispatch_file_name = "dispatch.txt";
-const char* fleet_file_name = "fleet.txt";
+const char* file_name_name = "data/usertext.txt";
+const char* order_file_name = "data/ordertext.txt";
+const char* inventory_file_name = "data/inventory.txt";
+const char* dispatch_file_name = "data/dispatch.txt";
+const char* fleet_file_name = "data/fleet.txt";
 
 /*
     函数名：file_open

@@ -137,10 +137,12 @@ bool generate_dispatch_order(ORDER_T* order)
 	sprintf_s(buffer_depart_time, sizeof(buffer_depart_time),"%04d-%02d-%02d %02d:%02d",date.year, date.month, date.day,date.hour, date.mins);
 	strcpy_s(dpt->depart_time,sizeof(dpt->depart_time),buffer_depart_time);				// 预计出发时间
 	strcpy_s(dpt->arrive_time, sizeof(dpt->arrive_time), order->desired_delivery_time);	// 预计送达时间
+
 	// 路线
 	char buffer_route[210];
 	sprintf_s(buffer_route, sizeof(buffer_route), "%s - %s", order->origin_address, order->shipping_address);
 	strcpy_s(dpt->route, sizeof(dpt->route), buffer_route); 
+
 	// 插入到链表
 	insertNode_Tail(dispatch_list,dpt);
 	// 添加到文件

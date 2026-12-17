@@ -3,7 +3,7 @@
 #include "order.h"
 #include "inventory.h"
 #include "dispatch_order.h"
-#include "popupwin.h"
+#include "popup_win.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -89,8 +89,7 @@ static void draw_dispatch_frame(const WINDOW_T* win)
 	if (cur_dispatch_order == NULL)
 	{
 		const char* empty = "暂无待出库订单";
-		outtextxy(panelX + (panelW - textwidth(empty)) / 2,
-			orderY + (orderH - textheight(empty)) / 2, empty);
+		outtextxy(panelX + (panelW - textwidth(empty)) / 2,orderY + (orderH - textheight(empty)) / 2, empty);
 		return;
 	}
 

@@ -4,10 +4,10 @@
 #include "order.h"
 #include "dispatch_order.h"
 #include "fleet.h"
-#include "popupwin.h"
+#include "popup_win.h"
 #include <string.h>
 #include <stdio.h>
-
+#include "date.h"
 static ORDER_T* t_orders[601];
 static ORDER_T* cur_order = NULL;
 static int orders_count = 0;
@@ -109,6 +109,11 @@ static bool order_status_change()
 	if (cur_order->order_status == ORDER_IN_TRANSIT)
 	{
 		cur_order->order_status = ORDER_DELIVERED;
+		// 添加
+		DATE_T date = get_time();
+		char date_buffer[10] = { 0 };
+		sprintf_s(date_buffer, sizeof(date_buffer), "%04d%02d%02d", date.year, date.month, date.day);
+		strcpy_s(cur_order->completed_time,sizeof(cur_order->completed_time),date_buffer);
 		// 改变状态后，返还司机车辆
 		fleet_return(cur_order->oder_ID);
 	}
@@ -339,6 +344,8 @@ int order_shipment_tracking_win()
 				cur = orders_count - 1;
 			}
 			cur_order = t_orders[cur];
+
+			// 根据当前的订单状态切换按钮提示
 			if (cur_order->order_status == ORDER_IN_TRANSIT)
 			{
 				strcpy_s(action_button.text, sizeof(action_button.text), "确认送达");
@@ -360,7 +367,7 @@ int order_shipment_tracking_win()
 
 		track_win.controls[0] = action_button;
 		track_win = window_run(&track_win);
-
+		// 点击改变状态按钮
 		if (track_win.current == 0)
 		{
 			if (cur_order == NULL)
@@ -368,10 +375,8 @@ int order_shipment_tracking_win()
 				transport_popup_win(false);
 				continue;
 			}
-
 			bool ok = order_status_change();
 			transport_popup_win(ok);
-
 			if (ok)
 			{
 				laod_all_transport_orders();
@@ -381,6 +386,7 @@ int order_shipment_tracking_win()
 				}
 			}
 		}
+		// 上一个
 		else if (track_win.current == 1)
 		{
 			if (orders_count > 0)
@@ -395,6 +401,7 @@ int order_shipment_tracking_win()
 				}
 			}
 		}
+		// 下一个
 		else if (track_win.current == 2)
 		{
 			if (orders_count > 0)
@@ -409,6 +416,7 @@ int order_shipment_tracking_win()
 				}
 			}
 		}
+		// 返回上级
 		else if (track_win.current == 3)
 		{
 			return 8;

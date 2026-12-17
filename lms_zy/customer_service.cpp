@@ -128,5 +128,4 @@ int customer_service_win()
 	{
 		return 14;
 	}
-	return 0;
 }

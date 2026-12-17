@@ -4,7 +4,7 @@
 #include "order.h"
 #include <stdio.h>
 #include "user.h"
-#include "popupwin.h"
+#include "popup_win.h"
 #include "list.h"
 #include "file.h"
 #include <math.h>
@@ -52,6 +52,7 @@ static bool load_modify_orders()
 	LNode* temp = order_list->next;
 	while (temp != NULL)
 	{
+		// 加载订单状态为待审核，已驳回，待入库的订单
 		ORDER_T* order = (ORDER_T*)temp->data;
 		if (order != NULL && (order->order_status == ORDER_PENDING_REVIEW ||
 			order->order_status == ORDER_REJECTED || order->order_status == ORDER_PENDING_INBOUND))
@@ -76,25 +77,14 @@ static bool modify_order(const char* order_id, const char* address_from,
 		printf("load data unsuccessfully\n");
 		return false;
 	}
+
 	// 根据订单号查找对应订单
-	LNode* temp = order_list->next;
-	ORDER_T* order__ = NULL; 
-	while (temp != NULL)
+	ORDER_T* order__ = find_order_by_id(order_id);
+	if (order__ == NULL)
 	{
-		ORDER_T* order = (ORDER_T*)temp->data;
-		if (order != NULL && strcmp(order->oder_ID,order_id) == 0)
-		{
-			order__ = order;
-			break;
-		}
-		temp = temp->next;
-	}
-	if (temp == NULL)
-	{
-		printf("Do not exists %s\n",order_id);
 		return false;
 	}
-	
+
 	strcpy_s(order__->origin_address, sizeof(order__->origin_address), address_from);
 	strcpy_s(order__->shipping_address, sizeof(order__->shipping_address), address_to);
 	strcpy_s(order__->customer_name, sizeof(order__->customer_name), cus_name);

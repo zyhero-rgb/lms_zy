@@ -1,4 +1,4 @@
-﻿#include "searchuserwin.h"
+﻿#include "search_user_win.h"
 #include "control.h"
 #include "user.h"
 #include <stdio.h>

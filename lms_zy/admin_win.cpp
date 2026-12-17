@@ -1,4 +1,4 @@
-﻿#include "adminwin.h"
+﻿#include "admin_win.h"
 #include "control.h"
 #include "user.h"
 #include <stdio.h>
@@ -190,6 +190,21 @@ int adminwin()
 		return 13;
 	}
 
+	// 仓储管理
+	if (admin_win.current == 2)
+	{
+		return 9;
+	}
+	// 运输管理
+	if (admin_win.current == 3)
+	{
+		return 8;
+	}
+	// 统计分析
+	if (admin_win.current == 4)
+	{
+		return 23;
+	}
 	if (admin_win.current == 5)
 	{
 		return 0;

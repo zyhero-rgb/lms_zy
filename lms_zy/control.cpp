@@ -8,6 +8,8 @@
 #include <windows.h>
 
 IMAGE  g_background;
+bool g_redraw_on_focus = false;
+bool g_focus_redraw = false;
 
 
 // 控件显示函数
@@ -134,11 +136,15 @@ WINDOW_T window_run(WINDOW_T* win )
 	{
 		win->controls[i].state = 0;
 	}
-	// 找到第一个不是标签的控件
-	int cur = 0;
-	while (cur < win->count && win->controls[cur].type == LABEL)
+	// 找到第一个不是标签的控件，保留上一次的焦点位置
+	int cur = win->current;
+	if (cur < 0 || cur >= win->count)
 	{
-		cur++;
+		cur = 0;
+	}
+	while (win->count > 0 && win->controls[cur].type == LABEL)
+	{
+		cur = (cur + 1) % win->count;
 	}
 	if (cur >= win->count)
 	{
@@ -175,11 +181,51 @@ WINDOW_T window_run(WINDOW_T* win )
 			strcpy_s(lastTime, sizeof(lastTime), nowTime);
 		}
 
-		// 非阻塞读键盘，等待按键时时间也能继续刷新
-		// 同时接收键盘消息和字符输入消息
-		while (peekmessage(&msg, EX_KEY | EX_CHAR))
+		// 同时接收键盘、字符和鼠标消息
+		while (peekmessage(&msg, EX_KEY | EX_CHAR | EX_MOUSE))
 		{
-			// 先处理字符输入
+			// 处理鼠标左键点击
+			if (msg.message == WM_LBUTTONDOWN)
+			{
+				POINT mouse_point;							// 保存鼠标点击的坐标
+				GetCursorPos(&mouse_point);					// 获取当前鼠标的坐标
+				ScreenToClient(GetHWnd(), &mouse_point);	// 转换成绘图窗口的内部坐标
+				int mouse_x = mouse_point.x;
+				int mouse_y = mouse_point.y;
+
+				for (int i = 0; i < win->count; i++)
+				{
+					CONTROL_T* c = &win->controls[i];
+					// 判断鼠标点击的位置是否在控件内
+					if (mouse_x >= c->x && mouse_x <= c->x + c->width && mouse_y >= c->y && mouse_y <= c->y + c->height)
+					{
+						// 改变上次点击的控件状态
+						int last = cur;
+						win->controls[last].state = 0;
+						
+						// 跳过标签控件
+						if (c->type != LABEL)
+						{
+							cur = i;
+							win->controls[cur].state = 1;
+						}
+						// 重新绘制两个控件
+						control_show(&win->controls[last]);
+						control_show(c);
+
+						// 如果选择的控件是按钮，则退出当前窗口循环
+						if (c->type == BUTTON)
+						{
+							win->current = i;
+							return *win;
+						}
+						break;
+					}
+				}
+				continue;
+			}
+
+			// 处理字符输入
 			if (msg.message == WM_CHAR || msg.message == WM_IME_CHAR)
 			{
 				CONTROL_T* c = &win->controls[cur];
@@ -197,8 +243,7 @@ WINDOW_T window_run(WINDOW_T* win )
 							{
 								unsigned char prev = (unsigned char)c->text[len - 2];
 								unsigned char last = (unsigned char)c->text[len - 1];
-								if (prev >= 0x81 && prev <= 0xFE &&
-									last >= 0x40 && last <= 0xFE && last != 0x7F)
+								if (prev >= 0x81 && prev <= 0xFE && last >= 0x40 && last <= 0xFE && last != 0x7F)
 								{
 									remove = 2;
 								}
@@ -210,8 +255,6 @@ WINDOW_T window_run(WINDOW_T* win )
 					else
 					{
 						unsigned char ch = (unsigned char)msg.ch;
-
-						// 允许 ASCII 和 GBK 双字节；127 是控制字符
 						if (ch >= 32 && ch != 127 && len < sizeof(c->text) - 1)
 						{
 							c->text[len] = (char)ch;
@@ -250,6 +293,15 @@ WINDOW_T window_run(WINDOW_T* win )
 				win->controls[cur].state = 1;
 				control_show(&win->controls[last]);
 				control_show(&win->controls[cur]);
+
+				if (g_redraw_on_focus && win->draw_table != NULL)
+				{
+					g_focus_redraw = true;
+					clearScreen();
+					window_show(win);
+					show_time_now();
+					g_focus_redraw = false;
+				}
 			}
 			else if (msg.vkcode == VK_UP || msg.vkcode == VK_LEFT)
 			{
@@ -259,6 +311,15 @@ WINDOW_T window_run(WINDOW_T* win )
 				win->controls[cur].state = 1;
 				control_show(&win->controls[last]);
 				control_show(&win->controls[cur]);
+
+				if (g_redraw_on_focus && win->draw_table != NULL)
+				{
+					g_focus_redraw = true;
+					clearScreen();
+					window_show(win);
+					show_time_now();
+					g_focus_redraw = false;
+				}
 			}
 		}
 
